@@ -124,6 +124,9 @@ namespace FCZBroadcaster.Services.DeckService
             PlaybackPositionChanged?.Invoke(this, pos);
         }
 
+        /// <summary>Copy of the audio for the studio animations (beat, spectrum). Never alters the sound.</summary>
+        private readonly FCZBroadcaster.Helpers.AudioPulse.Tap _pulse = FCZBroadcaster.Helpers.AudioPulse.CreateTap();
+
         public DeckPlayer(IConfigurationService configurationService)
         {
             _configurationService = configurationService;
@@ -638,7 +641,7 @@ namespace FCZBroadcaster.Services.DeckService
             ISampleProvider output = localProvider;
             if (_sourceFormat!.Channels == 1)
                 output = new MonoToStereoSampleProvider(output);
-            return new VolumeSampleProvider(output, () => _localMuted ? 0f : _volume * _duckMultiplier);
+            return new VolumeSampleProvider(output, () => _localMuted ? 0f : _volume * _duckMultiplier, _pulse, () => _volume);
         }
 
         private void StartLocalWaveOut(ISampleProvider outputProvider)
@@ -757,6 +760,8 @@ namespace FCZBroadcaster.Services.DeckService
             if (samplesRead > 0)
             {
                 // Ramped across the block: duck and fader moves glide instead of stepping (no zipper noise)
+                if (_streamingMode) // no local speakers in this mode, so animations listen to the broadcast feed
+                    _pulse.Feed(buffer, offset, samplesRead, 2, targetSampleRate, _volume);
                 float gain = _volume * _duckMultiplier;
                 _broadcastGainApplied = FCZBroadcaster.Helpers.AudioDsp.ApplyGainRamp(
                     buffer, offset, samplesRead, _broadcastGainApplied, gain);
@@ -876,14 +881,19 @@ namespace FCZBroadcaster.Services.DeckService
         {
             private readonly ISampleProvider _source;
             private readonly Func<float> _getVolume;
+            private readonly FCZBroadcaster.Helpers.AudioPulse.Tap _pulse;
+            private readonly Func<float> _getPulseGain;
             private float _applied = 1f;
 
             public WaveFormat WaveFormat => _source.WaveFormat;
 
-            public VolumeSampleProvider(ISampleProvider source, Func<float> getVolume)
+            public VolumeSampleProvider(ISampleProvider source, Func<float> getVolume,
+                FCZBroadcaster.Helpers.AudioPulse.Tap pulse, Func<float> getPulseGain)
             {
                 _source = source;
                 _getVolume = getVolume;
+                _pulse = pulse;
+                _getPulseGain = getPulseGain;
             }
 
             public int Read(float[] buffer, int offset, int count)
@@ -891,6 +901,9 @@ namespace FCZBroadcaster.Services.DeckService
                 int read = _source.Read(buffer, offset, count);
                 if (read <= 0)
                     return read;
+
+                // Studio animations follow the deck fader, even when the deck is muted in the headphones
+                _pulse.Feed(buffer, offset, read, WaveFormat.Channels, WaveFormat.SampleRate, _getPulseGain());
 
                 float vol = _getVolume();
                 _applied = FCZBroadcaster.Helpers.AudioDsp.ApplyGainRamp(buffer, offset, read, _applied, vol);

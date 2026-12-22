@@ -110,9 +110,10 @@
     <Style x:Key="PlaylistTrackGrid" TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="RowHeight" Value="40"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="GridLinesVisibility" Value="None"/>
+        <Setter Property="RowHeight" Value="26"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource StudioStrokeSoft}"/>
         <Setter Property="HeadersVisibility" Value="Column"/>
         <Setter Property="CanUserResizeRows" Value="False"/>
         <Setter Property="CanUserSortColumns" Value="False"/>
@@ -314,65 +315,82 @@
     </Style>
 
     <!-- Advanced deck transport buttons -->
+    <BackEase x:Key="SpringyDeck" EasingMode="EaseOut" Amplitude="0.7"/>
     <Style x:Key="DeckTransportButton" TargetType="Button">
-        <Setter Property="Width" Value="26"/>
-        <Setter Property="Height" Value="26"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="Margin" Value="2,0,0,0"/>
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Background" Value="{DynamicResource StudioCard}"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioStroke}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="7"
-                            SnapsToDevicePixels="True">
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.22" Color="#000000"/>
-                        </Border.Effect>
+                    <Border x:Name="Root" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Opacity" Value="0.92"/>
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.1" Duration="0:0:0.28" EasingFunction="{StaticResource SpringyDeck}"/>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.1" Duration="0:0:0.28" EasingFunction="{StaticResource SpringyDeck}"/>
+                            </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2"/>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2"/>
+                            </Storyboard></BeginStoryboard></Trigger.ExitActions>
                         </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bd" Property="Opacity" Value="0.78"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
-                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Root" Property="Opacity" Value="0.75"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Root" Property="Opacity" Value="0.45"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
-    <Style x:Key="DeckPlayButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
-        <Setter Property="Background" Value="#0E8F6E"/>
-        <Setter Property="BorderBrush" Value="#0A6B52"/>
-    </Style>
-    <Style x:Key="DeckPauseButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
-        <Setter Property="Background" Value="#C9891A"/>
-        <Setter Property="BorderBrush" Value="#A06C12"/>
-    </Style>
-    <Style x:Key="DeckStopButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
-        <Setter Property="Background" Value="#C23B4A"/>
-        <Setter Property="BorderBrush" Value="#9A2E3A"/>
-    </Style>
-    <Style x:Key="DeckNextButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
+    <Style x:Key="DeckPlayButton" TargetType="Button">
+        <Setter Property="Width" Value="46"/>
+        <Setter Property="Height" Value="36"/>
         <Setter Property="Background" Value="{DynamicResource StudioAccent}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" CornerRadius="18" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.1" Duration="0:0:0.28" EasingFunction="{StaticResource SpringyDeck}"/>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.1" Duration="0:0:0.28" EasingFunction="{StaticResource SpringyDeck}"/>
+                            </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2"/>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2"/>
+                            </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Root" Property="Opacity" Value="0.75"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Root" Property="Opacity" Value="0.45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
+    <Style x:Key="DeckPauseButton" TargetType="Button" BasedOn="{StaticResource DeckPlayButton}"/>
+    <Style x:Key="DeckStopButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}"/>
+    <Style x:Key="DeckNextButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}"/>
 
     <Style x:Key="StudioDeckModeToggle" TargetType="ToggleButton">
         <Setter Property="Width" Value="28"/>
-        <Setter Property="Height" Value="28"/>
+        <Setter Property="Height" Value="26"/>
         <Setter Property="Padding" Value="0"/>
-        <Setter Property="Margin" Value="4,0,0,0"/>
+        <Setter Property="Margin" Value="1,0,0,0"/>
         <Setter Property="Background" Value="{DynamicResource StudioDeckToggleBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -385,7 +403,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="4"
+                            CornerRadius="9"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -594,23 +612,23 @@
 
     <Style x:Key="StudioDialogHeader" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource StudioHeaderGradient}"/>
-        <Setter Property="Padding" Value="22,16"/>
+        <Setter Property="Padding" Value="14,8"/>
         <Setter Property="TextElement.Foreground" Value="White"/>
     </Style>
 
     <Style x:Key="StudioDialogHeaderIcon" TargetType="Border">
-        <Setter Property="Width" Value="42"/>
-        <Setter Property="Height" Value="42"/>
-        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="Background" Value="#26FFFFFF"/>
         <Setter Property="BorderBrush" Value="#40FFFFFF"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Margin" Value="0,0,14,0"/>
+        <Setter Property="Margin" Value="0,0,10,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
     <Style x:Key="StudioDialogTitle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontSize" Value="17"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
@@ -626,38 +644,42 @@
         <Setter Property="Background" Value="{DynamicResource StudioStatusFooterBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
         <Setter Property="BorderThickness" Value="0,1,0,0"/>
-        <Setter Property="Padding" Value="20,12"/>
+        <Setter Property="Padding" Value="14,8"/>
     </Style>
 
     <Style x:Key="StudioFormSection" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource PolishCardSurface}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource PolishCardBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="Padding" Value="16,14"/>
-        <Setter Property="Margin" Value="0,0,0,12"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="14,11"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
     </Style>
 
     <Style x:Key="StudioFormSectionTitle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="11"/>
-        <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
-        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
     </Style>
 
     <Style x:Key="StudioDialogPrimaryButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="14"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="MinWidth" Value="96"/>
-        <Setter Property="Height" Value="34"/>
-        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+        <Setter Property="Height" Value="28"/>
         <Setter Property="Background" Value="{DynamicResource StudioPrimary}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource StudioPrimary}"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
 
     <Style x:Key="StudioDialogSecondaryButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="14"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="MinWidth" Value="90"/>
-        <Setter Property="Height" Value="34"/>
-        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+        <Setter Property="Height" Value="28"/>
         <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
     </Style>

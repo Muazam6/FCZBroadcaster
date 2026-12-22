@@ -7,16 +7,21 @@ namespace FCZBroadcaster.Models.Configuration
     public class AppSettings
     {
         public Guid Id { get; set; }
-        public string Version { get; set; } = "3.1.2";
+        public string Version { get; set; } = "3.2.0";
 
         /// <summary>Bumped when default preferences change; used for one-time migrations.</summary>
-        public int PreferencesVersion { get; set; } = 6;
+        public int PreferencesVersion { get; set; } = 7;
         
         // General Settings
         public bool StartMinimized { get; set; }
         public bool MinimizeToTray { get; set; } = false;
         public bool StartWithWindows { get; set; }
         public string Theme { get; set; } = "Cream";
+        /// <summary>Last dark theme used, so the sun / moon switch returns to it.</summary>
+        public string LastDarkTheme { get; set; } = "Graphite";
+        public string LastLightTheme { get; set; } = "Cream";
+        /// <summary>Turntables, robot, page transitions. Off = still pictures, for slow PCs.</summary>
+        public bool AnimationsEnabled { get; set; } = true;
         public string Language { get; set; } = "en-US";
         
         // Audio Settings
@@ -113,7 +118,7 @@ namespace FCZBroadcaster.Models.Configuration
         public string CustomChatroomUrl { get; set; } = "https://www.mixchatroom.com";
         public string CustomChatroomTabName { get; set; } = "MixChatRoom";
 
-        // On-air presenter identity shown in the header (v3.1.2)
+        // On-air presenter identity shown in the header (v3.2.0)
         public string PresenterRole { get; set; } = "RJ";
         public string PresenterName { get; set; } = string.Empty;
         public string PresenterPhotoPath { get; set; } = string.Empty;
@@ -143,7 +148,7 @@ namespace FCZBroadcaster.Models.Configuration
 
         // Chat panel (right side)
         public double ChatPanelWidth { get; set; } = 420;
-        public bool ChatPanelCollapsed { get; set; }
+        public bool ChatPanelCollapsed { get; set; } = true; // hidden the first time; afterwards your choice is remembered
         public int ChatPanelSelectedTab { get; set; }
 
         // Navigation

@@ -1,6 +1,7 @@
 <Window x:Class="FCZBroadcaster.Views.TroubleshootingDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:booth="clr-namespace:FCZBroadcaster.Controls.Booth"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -13,7 +14,7 @@
         Style="{StaticResource StudioDialogWindow}"
         TextOptions.TextFormattingMode="Ideal">
 
-    <Grid>
+    <Grid booth:Motion.Pop="Up">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -72,7 +73,7 @@
                                           Foreground="{DynamicResource StudioInk}">
                                     <Expander.Header>
                                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                                            <Border Width="34" Height="34" CornerRadius="9" Background="{DynamicResource StudioAccentLight}" Margin="0,0,12,0">
+                                            <Border Width="34" Height="34" CornerRadius="10" Background="{DynamicResource StudioAccentLight}" Margin="0,0,12,0">
                                                 <materialDesign:PackIcon Kind="{Binding IconKind}"
                                                                          Width="19" Height="19"
                                                                          HorizontalAlignment="Center" VerticalAlignment="Center"

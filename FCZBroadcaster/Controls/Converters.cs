@@ -13,6 +13,21 @@ namespace FCZBroadcaster.Controls
         public static readonly IValueConverter FileSize = new FileSizeConverter();
         public static readonly IMultiValueConverter RetryVisibility = new RetryVisibilityConverter();
 
+        public static readonly IValueConverter ShowName = new ShowNameConverter();
+        private sealed class ShowNameConverter : IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is true ? "Caller show" : "Normal show";
+            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+        }
+
+        /// <summary>Queue rows count from 1.</summary>
+        public static readonly IValueConverter PlusOne = new PlusOneConverter();
+        private sealed class PlusOneConverter : IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is int i ? (i + 1).ToString(culture) : "";
+            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+        }
+
         private sealed class FileSizeConverter : IValueConverter
         {
             public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>

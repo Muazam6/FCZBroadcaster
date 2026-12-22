@@ -164,7 +164,7 @@ namespace FCZBroadcaster.Controls
             // Idle / loading: single line only
             if (!hasTrack)
             {
-                drawingContext.DrawRectangle(IdleLineBrush, null, new Rect(0, midY - 1, width, 2));
+                drawingContext.DrawRectangle(UnplayedBrush ?? IdleLineBrush, null, new Rect(0, Math.Floor(midY), width, 1));
                 return;
             }
 
@@ -206,8 +206,8 @@ namespace FCZBroadcaster.Controls
                 if (drawW < 0.5)
                     break;
 
-                drawingContext.DrawRectangle(isPlayed ? played : unplayed, null,
-                    new Rect(x, midY - barH * 0.5, drawW, barH));
+                drawingContext.DrawRoundedRectangle(isPlayed ? played : unplayed, null,
+                    new Rect(x, midY - barH * 0.5, drawW, barH), drawW / 2, drawW / 2);
             }
         }
 

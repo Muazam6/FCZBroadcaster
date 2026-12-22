@@ -28,6 +28,25 @@ namespace FCZBroadcaster.ViewModels
 
         public AppTheme SelectedThemeInfo => AppTheme.Find(SelectedTheme);
 
+        /// <summary>Sun / moon switch: flips between the last light and the last dark theme.</summary>
+        public bool IsDarkTheme
+        {
+            get => AppTheme.Find(SelectedTheme).IsDark;
+            set
+            {
+                if (value == IsDarkTheme) return;
+                var s = _configurationService.Settings;
+                string key = value ? s.LastDarkTheme : s.LastLightTheme;
+                if (AppTheme.Find(key).IsDark != value) key = value ? "Graphite" : AppTheme.DefaultKey;
+                SelectedTheme = AppTheme.Find(key).Key;
+            }
+        }
+
+        [ObservableProperty]
+        private bool _animationsEnabled = true;
+
+        partial void OnAnimationsEnabledChanged(bool value) => FCZBroadcaster.Controls.Booth.BoothClock.Enabled = value;
+
         [ObservableProperty]
         private bool _startMinimized;
 
@@ -113,7 +132,7 @@ namespace FCZBroadcaster.ViewModels
         // own Apply button because changing it reloads a web page.
         private static readonly System.Collections.Generic.HashSet<string> AutoSaveProperties = new()
         {
-            nameof(StartMinimized), nameof(MinimizeToTray), nameof(StartWithWindows), nameof(CheckForUpdatesOnStartup),
+            nameof(AnimationsEnabled), nameof(StartMinimized), nameof(MinimizeToTray), nameof(StartWithWindows), nameof(CheckForUpdatesOnStartup),
             nameof(SelectedSampleRate), nameof(SelectedBitrate), nameof(SelectedChannels),
             nameof(RecordingPath), nameof(SelectedRecordingFormat), nameof(SelectedRecordingBitrate), nameof(RecordingFileNamePrefix),
             nameof(AutoReconnect), nameof(MaxReconnectAttempts), nameof(ReconnectDelaySeconds), nameof(UnlimitedReconnect),
@@ -155,6 +174,7 @@ namespace FCZBroadcaster.ViewModels
             var oldBitrate = settings.DefaultBitrate;
             
             settings.Theme = SelectedTheme;
+            settings.AnimationsEnabled = AnimationsEnabled;
             settings.StartMinimized = StartMinimized;
             settings.MinimizeToTray = MinimizeToTray;
             settings.StartWithWindows = StartWithWindows;
@@ -321,6 +341,7 @@ namespace FCZBroadcaster.ViewModels
             {
             SelectedTheme = AppTheme.Find(settings.Theme).Key;
 
+            AnimationsEnabled = settings.AnimationsEnabled;
             StartMinimized = settings.StartMinimized;
             MinimizeToTray = settings.MinimizeToTray;
             StartWithWindows = settings.StartWithWindows;
@@ -362,8 +383,11 @@ namespace FCZBroadcaster.ViewModels
 
             _themeService.ApplyTheme(value);
             _configurationService.Settings.Theme = value;
+            if (AppTheme.Find(value).IsDark) _configurationService.Settings.LastDarkTheme = value;
+            else _configurationService.Settings.LastLightTheme = value;
             _configurationService.SaveSettings();
             OnPropertyChanged(nameof(SelectedThemeInfo));
+            OnPropertyChanged(nameof(IsDarkTheme));
         }
 
         /// <summary>Re-read encoder values after a station profile was applied.</summary>

@@ -424,6 +424,7 @@ namespace FCZBroadcaster.ViewModels
 
             _currentAudioEffects = _configurationService.Settings.CurrentAudioEffects ?? new AudioEffects();
             AttachAudioEffectsHandler(CurrentAudioEffects);
+            _isLoadingSettings = false;
             AutoRecordWhenStreaming = _configurationService.Settings.RecordWhileBroadcasting;
 
             InitializeServices();
@@ -882,8 +883,15 @@ namespace FCZBroadcaster.ViewModels
             }
         }
 
+        /// <summary>
+        /// True while saved values are being copied into the view model. Without it, setting the first value
+        /// (master volume) saved the defaults of every value not loaded yet, resetting mic / caller volume and effects.
+        /// </summary>
+        private bool _isLoadingSettings = true;
+
         private void SaveSettings()
         {
+            if (_isLoadingSettings) return;
             _configurationService.Settings.StreamServers = new System.Collections.Generic.List<StreamServer>(StreamServers);
             _configurationService.Settings.MasterVolume = MasterVolume;
             _configurationService.Settings.MicVolume = MicVolume;
@@ -1519,6 +1527,7 @@ namespace FCZBroadcaster.ViewModels
                 
                 // CRITICAL: Start memory cleanup timer (runs every 10 minutes)
                 // This prevents the 1-hour freeze by clearing accumulated resources
+                _memoryCleanupTimer?.Dispose();
                 _memoryCleanupTimer = new System.Threading.Timer(
                     callback: _ => PeriodicMemoryCleanup(),
                     state: null,

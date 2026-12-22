@@ -81,51 +81,51 @@ namespace FCZBroadcaster.Services.Configuration
             Color bg0, bg1, card, cardHi, cardHi2, stroke, strokeSoft, ink, inkSoft, inkMute, live, warn, ok;
             if (dark)
             {
-                bg0 = C("#0C0E12");     // window
-                bg1 = C("#111419");     // navigation / chat chrome
-                card = C("#161A20");    // cards
-                cardHi = C("#1C2129");  // inner panels / hover
-                cardHi2 = C("#232933"); // pressed / inputs
-                stroke = C("#2C333E");
-                strokeSoft = C("#20262E");
-                ink = C("#ECEFF3");
-                inkSoft = C("#B4BDC8");
-                inkMute = C("#8A94A1");
-                live = C("#E5484D");
-                warn = C("#F5A524");
-                ok = C("#3DD68C");
+                bg0 = C("#0B1620");     // window
+                bg1 = C("#13222E");     // navigation / chat chrome
+                card = C("#192A37");    // cards
+                cardHi = C("#21384A");  // inner panels / hover
+                cardHi2 = C("#2B475C"); // pressed / inputs
+                stroke = C("#33505F");
+                strokeSoft = C("#263D4B");
+                ink = C("#EEF5F9");
+                inkSoft = C("#B4C5D0");
+                inkMute = C("#8FA3B0");
+                live = C("#F2413B");
+                warn = C("#F2A83A");
+                ok = C("#35C480");
             }
             else if (cream)
             {
-                bg0 = C("#F4EFE6");
-                bg1 = C("#FBF8F2");
-                card = C("#FFFFFF");
-                cardHi = C("#F7F3EC");
-                cardHi2 = C("#EDE7DC");
-                stroke = C("#E0D8CA");
-                strokeSoft = C("#EBE5DA");
-                ink = C("#1E2227");
-                inkSoft = C("#454C55");
-                inkMute = C("#6E757E");
-                live = C("#D2353B");
-                warn = C("#B26A00");
-                ok = C("#1B8A50");
+                bg0 = C("#F4E8D5");
+                bg1 = C("#FAF1E1");
+                card = C("#FCF7EE");
+                cardHi = C("#F5EBDB");
+                cardHi2 = C("#E9DCC7");
+                stroke = C("#DCCDB5");
+                strokeSoft = C("#E8DCC8");
+                ink = C("#10222F");
+                inkSoft = C("#43545F");
+                inkMute = C("#5F6E78");
+                live = C("#E5322D");
+                warn = C("#A86400");
+                ok = C("#1E9E62");
             }
             else
             {
-                bg0 = C("#F1F4F8");
-                bg1 = C("#FFFFFF");
-                card = C("#FFFFFF");
-                cardHi = C("#F5F7FA");
-                cardHi2 = C("#E8ECF1");
-                stroke = C("#D9DFE7");
-                strokeSoft = C("#E6EAF0");
-                ink = C("#1A1F26");
-                inkSoft = C("#434B56");
-                inkMute = C("#6B7480");
-                live = C("#D2353B");
-                warn = C("#B26A00");
-                ok = C("#1B8A50");
+                bg0 = C("#E6EEF3");
+                bg1 = C("#F4F8FB");
+                card = C("#FCFDFE");
+                cardHi = C("#EDF3F7");
+                cardHi2 = C("#DCE6ED");
+                stroke = C("#C6D4DE");
+                strokeSoft = C("#D9E3EA");
+                ink = C("#10222F");
+                inkSoft = C("#43545F");
+                inkMute = C("#5F6E78");
+                live = C("#E5322D");
+                warn = C("#A86400");
+                ok = C("#1E9E62");
             }
             byte softA = dark ? (byte)0x26 : (byte)0x1A;
 
@@ -147,16 +147,28 @@ namespace FCZBroadcaster.Services.Configuration
             r["StudioAccentSoft"] = Solid(Color.FromArgb(softA, a.R, a.G, a.B));
             r["StudioAccentSofter"] = Solid(Color.FromArgb(dark ? (byte)0x14 : (byte)0x0E, a.R, a.G, a.B));
             r["StudioPrimaryHover"] = Solid(AppTheme.Mix(p, dark ? Colors.White : Colors.Black, 0.12));
-            r["StudioCardGradient"] = dark ? (Brush)Gradient(AppTheme.Mix(card, Colors.White, 0.025), card) : Solid(card);
-            r["StudioHeroGradient"] = Horizontal(AppTheme.Mix(card, a, dark ? 0.10 : 0.06), card);
-            r["StudioLiveGradient"] = Horizontal(AppTheme.Mix(card, live, dark ? 0.22 : 0.10), card);
+            // Glassy cards: a see-through white (or blue-grey) over the soft window gradient
+            r["StudioCardGradient"] = Solid(dark ? Color.FromArgb(0x96, 0x26, 0x3E, 0x50) : Color.FromArgb(0xB0, 0xFF, 0xFF, 0xFF));
+            r["StudioEdge"] = Solid(dark ? Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0xF2, 0xFF, 0xFF, 0xFF));
+            r["StudioWell"] = Solid(dark ? Color.FromArgb(0x54, 0, 0, 0) : Color.FromArgb(0x1A, 0x10, 0x22, 0x2F));
+            r["StudioWindowGradient"] = Gradient(t.BackgroundTop, t.BackgroundBottom);
+            r["StudioNavyGradient"] = dark ? Horizontal(C("#21425A"), C("#0A151E")) : Horizontal(C("#1D3D54"), C("#12293A"));
+            r["StudioNavy"] = Solid(dark ? C("#21425A") : C("#1D3D54"));
+            r["StudioLimb"] = Solid(dark ? C("#7FA3B8") : C("#12293A"));
+            r["StudioStageFloor"] = Solid(dark ? C("#0B1822") : cream ? C("#E2CFB2") : C("#C9D8E2"));
+            r["StudioFader"] = Solid(dark ? C("#F2A20C") : C("#F2A20C"));
+            bool pinkAccent = a.R > 140 && a.G < 125 && a.B > 80;
+            r["StudioBar"] = Brushes.Transparent;
+            r["StudioWaveOff"] = Solid(AppTheme.Mix(card, ink, 0.34));
+            r["StudioHeroGradient"] = Solid(card);
+            r["StudioLiveGradient"] = Solid(AppTheme.Mix(card, live, dark ? 0.20 : 0.08));
             // scrollbars, meters, toasts, inputs
             r["StudioScrollThumb"] = Solid(dark ? C("#3A424D") : AppTheme.Mix(stroke, ink, 0.18));
             r["StudioScrollThumbHover"] = Solid(dark ? C("#5A6573") : AppTheme.Mix(stroke, ink, 0.38));
             r["StudioMeterOff"] = Solid(dark ? Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x16, 0x00, 0x00, 0x00));
             r["StudioMeterHold"] = Solid(dark ? C("#F2F5F8") : C("#3A424D"));
             r["StudioInputBg"] = Solid(dark ? cardHi : Colors.White);
-            r["StudioToastBg"] = Solid(dark ? C("#222831") : Colors.White);
+            r["StudioToastBg"] = Solid(dark ? C("#21425A") : C("#1D3D54"));
             r["StudioOnLiveText"] = Solid(dark ? C("#FF8C8F") : live);
 
             // ---- keys shared with dialogs and older styles ----
@@ -164,7 +176,7 @@ namespace FCZBroadcaster.Services.Configuration
             r["PolishWashWarm"] = Brushes.Transparent;
             r["PolishWaveTileBrush"] = Brushes.Transparent;
             r["PolishWorkspaceGradient"] = Solid(bg0);
-            r["StudioHeaderGradient"] = Horizontal(AppTheme.Mix(p, Colors.Black, 0.15), AppTheme.Mix(p, a, 0.5));
+            r["StudioHeaderGradient"] = Horizontal(C("#1D3D54"), C("#12293A")); // dialog title strip, same in every theme
             r["StudioPrimary"] = Solid(p);
             r["StudioAccentBright"] = Solid(a);
             r["PolishCardFrost"] = Solid(card);
@@ -192,7 +204,7 @@ namespace FCZBroadcaster.Services.Configuration
             r["StudioLive"] = Solid(live);
             r["StudioSignal"] = Solid(ok);
             r["StudioWarm"] = Solid(dark ? C("#F07C9A") : C("#C2456A"));
-            r["StudioDeck2"] = Solid(warn);
+            r["StudioDeck2"] = Solid(pinkAccent ? (dark ? C("#25C8EE") : C("#0B8AAB")) : dark ? C("#FF5F92") : C("#E0336B"));
 
             // Material Design surfaces used by built-in controls
             r["MaterialDesignPaper"] = Solid(card); // outlined-field hints sit on cards, so match the card colour

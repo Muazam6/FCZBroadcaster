@@ -12,7 +12,7 @@ namespace FCZBroadcaster.Services.Configuration
         private readonly object _saveLock = new();
         private Timer? _debounceTimer;
         private volatile bool _savePending;
-        private const int CurrentPreferencesVersion = 6;
+        private const int CurrentPreferencesVersion = 7;
 
         /// <summary>All user data (settings, history, WebView2) lives here — installers must never delete this folder.</summary>
         public static string UserDataFolder =>
@@ -157,6 +157,12 @@ namespace FCZBroadcaster.Services.Configuration
                 _settings.Theme = Models.AppTheme.DefaultKey;
                 _settings.MinimizeToTray = false;
                 _settings.LastNavigationPage = 1;
+            }
+
+            if (_settings.PreferencesVersion < 7)
+            {
+                // v3.2.0 booth: the first start shows the full studio with the chatroom folded away (one click opens it)
+                _settings.ChatPanelCollapsed = true;
             }
 
             _settings.PreferencesVersion = CurrentPreferencesVersion;

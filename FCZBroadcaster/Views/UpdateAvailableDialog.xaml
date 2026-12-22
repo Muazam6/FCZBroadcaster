@@ -1,6 +1,7 @@
 <Window x:Class="FCZBroadcaster.Views.UpdateAvailableDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:booth="clr-namespace:FCZBroadcaster.Controls.Booth"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         Title="Update available"
         Width="420" Height="240"
@@ -11,10 +12,10 @@
         AllowsTransparency="True"
         Background="Transparent"
         Topmost="True">
-    <Border Background="{DynamicResource PolishCardSurface}"
+    <Border booth:Motion.Pop="Up" Background="{DynamicResource PolishCardSurface}"
             BorderBrush="{DynamicResource StudioAccent}"
             BorderThickness="1.5"
-            CornerRadius="14"
+            CornerRadius="10"
             Margin="10"
             Padding="20,16">
         <Border.Effect>
@@ -33,7 +34,7 @@
                                          VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <TextBlock x:Name="TitleText"
                            Text="Update available"
-                           FontWeight="SemiBold" FontSize="16"
+                           FontWeight="SemiBold" FontSize="15"
                            Foreground="{DynamicResource StudioInk}"
                            TextWrapping="Wrap" VerticalAlignment="Center"/>
             </DockPanel>

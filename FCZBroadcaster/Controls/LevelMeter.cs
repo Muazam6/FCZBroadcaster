@@ -21,9 +21,9 @@ namespace FCZBroadcaster.Controls
         private System.Windows.Threading.DispatcherTimer? _decayTimer;
 
         private static readonly Brush OffBrush = Freeze(new SolidColorBrush(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF)));
-        private static readonly Brush GreenBrush = Freeze(new SolidColorBrush(Color.FromRgb(0x3D, 0xD6, 0x8C)));
-        private static readonly Brush YellowBrush = Freeze(new SolidColorBrush(Color.FromRgb(0xF5, 0xC5, 0x24)));
-        private static readonly Brush RedBrush = Freeze(new SolidColorBrush(Color.FromRgb(0xE5, 0x48, 0x4D)));
+        private static readonly Brush GreenBrush = Freeze(new SolidColorBrush(Color.FromRgb(0x2B, 0xA8, 0x6B)));
+        private static readonly Brush YellowBrush = Freeze(new SolidColorBrush(Color.FromRgb(0xF2, 0xA2, 0x0C)));
+        private static readonly Brush RedBrush = Freeze(new SolidColorBrush(Color.FromRgb(0xE5, 0x32, 0x2D)));
         private static readonly Brush HoldBrush = Freeze(new SolidColorBrush(Color.FromRgb(0xF2, 0xF5, 0xF8)));
 
         public static readonly DependencyProperty LevelProperty = DependencyProperty.Register(
@@ -46,7 +46,7 @@ namespace FCZBroadcaster.Controls
         {
             SnapsToDevicePixels = true;
             UseLayoutRounding = true;
-            Loaded += (_, _) => FCZBroadcaster.Services.Configuration.ThemeService.ThemeApplied += OnThemeApplied;
+            Loaded += (_, _) => { FCZBroadcaster.Services.Configuration.ThemeService.ThemeApplied -= OnThemeApplied; FCZBroadcaster.Services.Configuration.ThemeService.ThemeApplied += OnThemeApplied; };
             Unloaded += (_, _) => FCZBroadcaster.Services.Configuration.ThemeService.ThemeApplied -= OnThemeApplied;
         }
 
@@ -129,7 +129,7 @@ namespace FCZBroadcaster.Controls
                 Rect r = vertical
                     ? new Rect(0, h - pos - seg, thickness, seg)
                     : new Rect(pos, 0, seg, thickness);
-                dc.DrawRoundedRectangle(b, null, r, 1, 1);
+                dc.DrawRoundedRectangle(b, null, r, 1.5, 1.5);
             }
         }
 

@@ -2,7 +2,7 @@
 
 A Windows radio studio for **FriendChatZone (FCZ)** RJs and DJs: two music decks, a microphone, a caller mode for live callers, and streaming to Icecast / Shoutcast servers, with the FCZ chatroom built in on the right.
 
-**Current version: 3.1.1**
+**Current version: 3.2.0**
 
 ## Features
 
@@ -41,7 +41,7 @@ The EXE installer needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). The M
 3. Upload the `.msix` to Partner Center; share the `_Setup.exe`.
 4. After the Store approves it, upload `update-manifest.json` (with the new version) to `https://friendchatzone.com/updates/fcz-broadcaster.json` so existing users get the in-app update notice.
 
-See `CHANGES-v3.1.0.md` and the other `CHANGES-*.md` files for release notes.
+See `CHANGES-v3.2.0.md` and the other `CHANGES-*.md` files for release notes.
 
 ## License
 

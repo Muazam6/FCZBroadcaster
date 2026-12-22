@@ -37,7 +37,8 @@ namespace FCZBroadcaster.Views
         private readonly IHotkeyService _hotkeys;
         private readonly INotificationService _notifications;
         private readonly MainViewModel _vm;
-        private bool _webViewInitialized;
+        /// <summary>Chat tabs that have been opened. The others are not loaded, which saves memory.</summary>
+        private readonly HashSet<WebView2> _chatStarted = new();
         private CoreWebView2Environment? _webViewEnvironment;
         private DispatcherTimer? _deviceListRefreshDebounce;
         private bool _navCollapsed;
@@ -195,6 +196,8 @@ namespace FCZBroadcaster.Views
         {
             var s = _configurationService.Settings;
             SelectPage(1); // always open on the Studio screen
+            Booth.SizeChanged += (_, e) => { if (e.WidthChanged) FitBooth(e.NewSize.Width); };
+            if (Booth.ActualWidth > 0) FitBooth(Booth.ActualWidth);
 
             ChatColumn.Width = new GridLength(Math.Clamp(s.ChatPanelWidth, 300, Math.Max(300, SystemParameters.WorkArea.Width - 800)));
             if (s.ChatPanelCollapsed) SetChatCollapsed(true, save: false);
@@ -203,9 +206,108 @@ namespace FCZBroadcaster.Views
 
         private void SelectPage(int page)
         {
+            var items = NavPanel.Children.OfType<System.Windows.Controls.RadioButton>().ToList();
+            int from = items.FindIndex(b => b.Tag is string t && t == _vm.CurrentPage.ToString());
+            int to = items.FindIndex(b => b.Tag is string t && t == page.ToString());
+            if (page != _vm.CurrentPage)
+            {
+                FCZBroadcaster.Controls.Booth.Motion.Direction = to >= from ? 1 : -1;
+                FlyOutCurrentPage();
+            }
             _vm.CurrentPage = page;
-            foreach (var rb in NavPanel.Children.OfType<System.Windows.Controls.RadioButton>())
+            foreach (var rb in items)
                 rb.IsChecked = rb.Tag is string t && t == page.ToString();
+            if (to >= 0) GlideNavTo(items[to]);
+        }
+
+        private bool _navPlaced;
+
+        /// <summary>Slides the menu highlight to the chosen page with a small bounce.</summary>
+        private void GlideNavTo(FrameworkElement item)
+        {
+            if (!item.IsLoaded || item.ActualHeight < 1)
+            {
+                item.Loaded += OnNavItemLoaded;
+                return;
+            }
+            double y = item.TranslatePoint(new System.Windows.Point(0, 0), (UIElement)NavBlob.Parent).Y + (item.ActualHeight - NavBlob.Height) / 2;
+            if (!_navPlaced || !FCZBroadcaster.Controls.Booth.BoothClock.Enabled)
+            {
+                _navPlaced = true;
+                NavBlobMove.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, null);
+                NavBlobMove.Y = y;
+                return;
+            }
+            NavBlobMove.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(y, TimeSpan.FromSeconds(0.45))
+                {
+                    EasingFunction = new System.Windows.Media.Animation.BackEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut, Amplitude = 0.55 }
+                });
+        }
+
+        private void OnNavItemLoaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is System.Windows.Controls.RadioButton rb)
+            {
+                rb.Loaded -= OnNavItemLoaded;
+                if (rb.IsChecked == true) GlideNavTo(rb);
+            }
+        }
+
+        /// <summary>A picture of the page you are leaving drifts away while the new page springs in.</summary>
+        private void FlyOutCurrentPage()
+        {
+            if (!FCZBroadcaster.Controls.Booth.BoothClock.Enabled || !IsLoaded || PageHost.ActualWidth < 50 || PageHost.ActualHeight < 50)
+                return;
+            try
+            {
+                PageGhost.Visibility = Visibility.Collapsed;
+                var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+                var shot = new System.Windows.Media.Imaging.RenderTargetBitmap(
+                    (int)Math.Ceiling(PageHost.ActualWidth * dpi.DpiScaleX), (int)Math.Ceiling(PageHost.ActualHeight * dpi.DpiScaleY),
+                    dpi.PixelsPerInchX, dpi.PixelsPerInchY, System.Windows.Media.PixelFormats.Pbgra32);
+                // Painted through a brush so the picture ignores where the page sits inside the window
+                var dv = new System.Windows.Media.DrawingVisual();
+                using (var dc = dv.RenderOpen())
+                    dc.DrawRectangle(new System.Windows.Media.VisualBrush(PageHost) { Stretch = System.Windows.Media.Stretch.None, AlignmentX = System.Windows.Media.AlignmentX.Left, AlignmentY = System.Windows.Media.AlignmentY.Top },
+                        null, new Rect(0, 0, PageHost.ActualWidth, PageHost.ActualHeight));
+                shot.Render(dv);
+                shot.Freeze();
+                PageGhost.Source = shot;
+                PageGhost.Visibility = Visibility.Visible;
+
+                var group = (System.Windows.Media.TransformGroup)PageGhost.RenderTransform;
+                if (group.IsFrozen) { group = group.Clone(); PageGhost.RenderTransform = group; }
+                var time = TimeSpan.FromSeconds(0.24);
+                var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
+                System.Windows.Media.Animation.DoubleAnimation To(double a, double b) => new(a, b, time) { EasingFunction = ease };
+                group.Children[0].BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, To(1, 0.965));
+                group.Children[0].BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, To(1, 0.965));
+                group.Children[1].BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, To(0, -46 * FCZBroadcaster.Controls.Booth.Motion.Direction));
+                var fade = To(1, 0);
+                fade.Completed += (_, _) =>
+                {
+                    if (!ReferenceEquals(PageGhost.Source, shot)) return; // a newer page change took over
+                    PageGhost.Visibility = Visibility.Collapsed;
+                    PageGhost.Source = null;
+                };
+                PageGhost.BeginAnimation(OpacityProperty, fade);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Page fly-out skipped: {ex.Message}");
+                PageGhost.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /// <summary>Keeps the booth tidy at every width: speakers shrink, then step aside, when the chatroom is wide.</summary>
+        private void FitBooth(double width)
+        {
+            double speaker = width >= 940 ? 86 : width >= 840 ? 62 : 0;
+            SpeakerL.Width = SpeakerR.Width = new GridLength(speaker);
+            TowerL.Visibility = TowerR.Visibility = speaker > 0 ? Visibility.Visible : Visibility.Collapsed;
+            double deck = (width - speaker * 2 - 232) / 2;
+            Resources["DeckTimeSize"] = deck >= 285 ? 27.0 : deck >= 250 ? 22.0 : 18.0;
         }
 
         private void Nav_Click(object sender, RoutedEventArgs e)
@@ -226,7 +328,7 @@ namespace FCZBroadcaster.Views
         private void ApplyNav(bool collapsed, bool save)
         {
             _navCollapsed = collapsed;
-            NavColumn.Width = new GridLength(collapsed ? 60 : 212);
+            NavColumn.Width = new GridLength(collapsed ? 56 : 188);
             Resources["NavLabelVisibility"] = collapsed ? Visibility.Collapsed : Visibility.Visible;
             if (save)
             {
@@ -275,15 +377,31 @@ namespace FCZBroadcaster.Views
             {
                 ChatStripColumn.Width = new GridLength(0);
                 ChatStrip.Visibility = Visibility.Collapsed;
-                SplitterColumn.Width = new GridLength(8);
+                SplitterColumn.Width = new GridLength(5);
                 ChatSplitter.Visibility = Visibility.Visible;
                 ChatColumn.Width = new GridLength(Math.Clamp(_configurationService.Settings.ChatPanelWidth, 300, Math.Max(300, SystemParameters.WorkArea.Width - 800)));
                 ChatPanel.Visibility = Visibility.Visible;
+                if (IsLoaded) _ = InitializeWebView2Async();
             }
+            SetChatMemory(low: collapsed);
             if (save)
             {
                 _configurationService.Settings.ChatPanelCollapsed = collapsed;
                 _configurationService.RequestSave();
+            }
+        }
+
+        /// <summary>While the chatroom is hidden the browser gives memory back. The page stays open and signed in.</summary>
+        private void SetChatMemory(bool low)
+        {
+            foreach (var browser in _chatStarted)
+            {
+                try
+                {
+                    if (browser.CoreWebView2 != null)
+                        browser.CoreWebView2.MemoryUsageTargetLevel = low ? CoreWebView2MemoryUsageTargetLevel.Low : CoreWebView2MemoryUsageTargetLevel.Normal;
+                }
+                catch { } // older WebView2 runtimes do not support this
             }
         }
 
@@ -298,6 +416,7 @@ namespace FCZBroadcaster.Views
             _configurationService.Settings.ChatPanelSelectedTab = custom ? 1 : 0;
             _configurationService.RequestSave();
             UpdateChatVisibility();
+            if (IsLoaded) _ = InitializeWebView2Async(); // second tab loads the first time it is opened
         }
 
         private void UpdateChatVisibility()
@@ -316,30 +435,34 @@ namespace FCZBroadcaster.Views
 
         private async Task InitializeWebView2Async()
         {
-            if (_webViewInitialized) return;
-            _webViewInitialized = true;
+            // Nothing is loaded while the chatroom is hidden: each chat site uses a lot of memory
+            if (_chatCollapsed || _closing) return;
+            var browser = ActiveBrowser;
+            if (browser == null || !_chatStarted.Add(browser)) return;
+            ChatErrorPanel.Visibility = Visibility.Collapsed;
             ChatLoadingPanel.Visibility = Visibility.Visible;
-            FriendChatZoneBrowser.Visibility = Visibility.Collapsed;
+            browser.Visibility = Visibility.Collapsed;
 
             try
             {
                 // Same profile folder as earlier versions: chatroom logins and cookies are preserved
                 string cacheFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FCZBroadcaster", "WebView2");
                 Directory.CreateDirectory(cacheFolder);
-                _webViewEnvironment = await CoreWebView2Environment.CreateAsync(browserExecutableFolder: null, userDataFolder: cacheFolder, options: null);
+                _webViewEnvironment ??= await CoreWebView2Environment.CreateAsync(browserExecutableFolder: null, userDataFolder: cacheFolder, options: null);
 
-                await SetupBrowserAsync(FriendChatZoneBrowser, FczUrl);
-                await SetupBrowserAsync(CustomChatroomBrowser, _configurationService.Settings.CustomChatroomUrl);
+                await SetupBrowserAsync(browser, ReferenceEquals(browser, FriendChatZoneBrowser) ? FczUrl : _configurationService.Settings.CustomChatroomUrl);
                 AppLog.Info("Chatroom", $"WebView2 ready ({_webViewEnvironment.BrowserVersionString})");
             }
             catch (WebView2RuntimeNotFoundException)
             {
+                _chatStarted.Remove(browser);
                 ShowChatError("WebView2 Runtime is not installed",
                     "The chatroom needs the free Microsoft Edge WebView2 Runtime. Broadcasting works without it.", runtimeMissing: true);
                 AppLog.Error("Chatroom", "WebView2 Runtime not found");
             }
             catch (Exception ex)
             {
+                _chatStarted.Remove(browser);
                 ShowChatError("The chatroom could not start", ex.Message, runtimeMissing: false);
                 AppLog.Error("Chatroom", "WebView2 initialisation failed", ex);
             }
@@ -378,7 +501,7 @@ namespace FCZBroadcaster.Views
             if (args.IsSuccess)
             {
                 _webViewFailed[browser] = false;
-                ChatLoadingPanel.Visibility = Visibility.Collapsed;
+                if (ReferenceEquals(browser, ActiveBrowser)) ChatLoadingPanel.Visibility = Visibility.Collapsed;
                 UpdateChatVisibility();
                 return;
             }
@@ -431,7 +554,7 @@ namespace FCZBroadcaster.Views
             ChatErrorPanel.Visibility = Visibility.Collapsed;
             if (b.CoreWebView2 == null)
             {
-                _webViewInitialized = false;
+                _chatStarted.Remove(b);
                 _ = InitializeWebView2Async();
                 return;
             }

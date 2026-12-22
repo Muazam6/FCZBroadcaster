@@ -1,7 +1,7 @@
 {
-  "version": "3.1.2",
-  "title": "FCZ Broadcaster 3.1.2 available",
-  "notes": "Lock title (keep your DJ name on listeners' players), gapless repeat, accurate deck timers, and fixes for decks freezing when songs change.",
+  "version": "3.2.0",
+  "title": "FCZ Broadcaster 3.2.0 available",
+  "notes": "New DJ booth design: spinning turntables, dancing robot, animated pages and light/dark switch. Plus Lock title, gapless repeat, deck fixes and lower memory use.",
   "storeUrl": "ms-windows-store://search/?query=FCZ%20Broadcaster",
   "webUrl": "https://friendchatzone.com"
 }

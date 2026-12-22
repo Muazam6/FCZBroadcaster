@@ -1,7 +1,7 @@
 @echo off
-rem FCZBroadcaster 3.0 - builds the EXE installer (Inno Setup) and the Store MSIX
+rem FCZBroadcaster 3.2.0 - builds the EXE installer (Inno Setup) and the Store MSIX
 cd /d "%~dp0"
-echo === FCZBroadcaster 3.0 release build %DATE% %TIME% === > release_v3_log.txt
+echo === FCZBroadcaster 3.2.0 release build %DATE% %TIME% === > release_v3_log.txt
 echo [1/2] EXE installer >> release_v3_log.txt
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0build_installer.ps1" >> release_v3_log.txt 2>&1
 echo INSTALLER_EXIT=%ERRORLEVEL% >> release_v3_log.txt

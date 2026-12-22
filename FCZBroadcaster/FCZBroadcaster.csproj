@@ -9,7 +9,7 @@
     <ApplicationIcon>Resources\Icons\app.ico</ApplicationIcon>
     <AssemblyName>FCZBroadcaster</AssemblyName>
     <RootNamespace>FCZBroadcaster</RootNamespace>
-    <Version>3.1.2</Version>
+    <Version>3.2.0</Version>
     <Authors>FCZ Team - RJ Head Dhanak</Authors>
     <Company>FCZ Chatroom - Owned &amp; Managed by Noorie</Company>
     <Product>FCZBroadcaster</Product>

@@ -2,7 +2,7 @@
 # Uses: dotnet SDK (already installed) + small SDK BuildTools NuGet download (~200 MB cache)
 param(
     [string]$Configuration = "Release",
-    [string]$Version = "3.1.2.0"
+    [string]$Version = "3.2.0.0"
 )
 
 $ErrorActionPreference = "Stop"

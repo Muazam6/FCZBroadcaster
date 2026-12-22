@@ -27,11 +27,11 @@ namespace FCZBroadcaster.Views
                 {
                     Question = "🚀 Quick start: going live in 4 steps",
                     Answer = "1. Servers (menu) → Add server → enter host, port, mount and password → Test.\n" +
-                             "2. Studio → Microphone card → click 'Mic is OFF' to turn your mic on (it starts off after every restart).\n" +
+                             "2. Studio → click the round mic button. Green and 'Mic on' means listeners hear you (it starts off after every restart).\n" +
                              "3. Pick Show mode: Normal (music + mic) or Caller (also sends your callers / browser audio).\n" +
-                             "4. Off air card → 'Connect & go live'. It turns red (ON AIR) and shows your show time.\n" +
+                             "4. Press the red 'Go Live' button under the robot. The sign at the top lights up ON AIR and your show time starts.\n" +
                              "\n" +
-                             "To stop: click 'Disconnect' in the same card.",
+                             "To stop: press 'Stop' in the same place.",
                     IconKind = PackIconKind.RocketLaunch
                 },
                 new TroubleshootingItem
@@ -39,15 +39,16 @@ namespace FCZBroadcaster.Views
                     Question = "❓ Where is everything now?",
                     Answer = "The menu on the left folds to icons — hover an icon to see its name, or click ☰ to open it (it folds back after you choose).\n" +
                              "\n" +
-                             "• Studio — Go live, microphone, show mode, decks, play queue and history\n" +
+                             "• Studio — turntables, Go Live, microphone, show mode, play queue and history\n" +
                              "• Live stats — levels, connection details and the custom 'now playing' title\n" +
                              "• Servers — add / test servers, automatic reconnection\n" +
                              "• Audio & effects — mic device, monitoring, caller audio, EQ, compressor, voice effects\n" +
                              "• Quality & recording — bitrate, sample rate, recording folder and format\n" +
                              "• Station profiles — optional, for running more than one station\n" +
-                             "• Settings — your on-air profile, theme, startup, hotkeys, chatroom\n" +
+                             "• Settings — your on-air profile, theme, animations, startup, hotkeys, chatroom\n" +
                              "• Logs — connection and error history, diagnostics\n" +
                              "\n" +
+                             "At the top of every page: ON AIR sign, Master volume, mic, REC, light / dark switch and your profile.\n" +
                              "The app always opens on Studio.",
                     IconKind = PackIconKind.MapOutline
                 },
@@ -58,17 +59,17 @@ namespace FCZBroadcaster.Views
                              "\n" +
                              "CALLER: your mic, music AND the sound your PC plays (callers in the chatroom, Skype / Zoom / Discord, browser tabs) all go to the stream. Use headphones so callers don't echo.\n" +
                              "\n" +
-                             "Switch: Studio → Show mode card → Normal / Caller. You can switch while live — songs keep playing.\n" +
-                             "In Caller mode the caller controls appear inside the Microphone card.",
+                             "Switch: Studio → Normal / Caller, below the turntables. You can switch while live — songs keep playing.\n" +
+                             "In Caller mode the caller controls slide open next to your mic.",
                     IconKind = PackIconKind.AccountVoice
                 },
                 new TroubleshootingItem
                 {
-                    Question = "❓ What is the 'Callers on stream' switch?",
-                    Answer = "It only appears in Caller mode (inside the Microphone card).\n" +
+                    Question = "❓ What is the round 'Callers' mic button?",
+                    Answer = "It only appears in Caller mode, next to your own mic.\n" +
                              "\n" +
-                             "• ON — listeners hear your callers / browser audio\n" +
-                             "• OFF — callers are muted on the stream; your mic and music still play\n" +
+                             "• Green — listeners hear your callers / browser audio\n" +
+                             "• Grey, crossed out — callers are muted on the stream; your mic and music still play\n" +
                              "\n" +
                              "The meter shows the caller's voice level while you are live, and the slider sets how loud callers are on the stream.",
                     IconKind = PackIconKind.PhoneInTalk
@@ -77,7 +78,7 @@ namespace FCZBroadcaster.Views
                 {
                     Question = "❓ Can't hear the caller on the stream",
                     Answer = "1. Make sure Show mode is 'Caller' (Studio).\n" +
-                             "2. In the Microphone card, 'Callers on stream' must be ON and its volume above 0.\n" +
+                             "2. The round 'Callers' mic button must be green and its volume above 0.\n" +
                              "3. The caller's sound must play through your normal Windows speakers / headphones (the default output device).\n" +
                              "4. Audio & effects → Browser / caller audio → check the level meter moves when the caller talks.",
                     IconKind = PackIconKind.PhoneOff
@@ -91,10 +92,10 @@ namespace FCZBroadcaster.Views
                 },
                 new TroubleshootingItem
                 {
-                    Question = "❓ Microphone too quiet / too loud / 'TOO LOUD' warning",
-                    Answer = "• Studio → Microphone card → Volume slider (up to 200%).\n" +
+                    Question = "❓ Microphone too quiet / too loud / 'Too loud' warning",
+                    Answer = "• Studio → the green slider next to the mic button (up to 200%).\n" +
                              "• Speak normally: the meter should reach the yellow zone and only rarely touch red.\n" +
-                             "• 'TOO LOUD' means the signal is already clipping before the app — lower it in Windows: Sound settings → Recording → your mic → Levels.\n" +
+                             "• 'Too loud' means the signal is already clipping before the app — lower it in Windows: Sound settings → Recording → your mic → Levels.\n" +
                              "• Audio & effects → Input device: make sure the right microphone is selected.",
                     IconKind = PackIconKind.Microphone
                 },
@@ -111,16 +112,43 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Music gets quieter when I talk",
-                    Answer = "That is auto-duck. Turn it off in Studio → Microphone card → 'Lower music while I talk' (or Audio & effects → Auto-duck).",
+                    Answer = "That is auto-duck. Turn it off in Live stats → Mixer → 'Lower music while I talk' (or Audio & effects → Auto-duck).",
                     IconKind = PackIconKind.VolumeLow
                 },
                 new TroubleshootingItem
                 {
+                    Question = "❓ What do the robot, turntables and speakers show?",
+                    Answer = "They follow your real sound:\n" +
+                             "• A record spins and its needle drops while that deck plays.\n" +
+                             "• Speakers and the bars behind the robot move with the music.\n" +
+                             "• The robot dances while music plays, sleeps when nothing plays, and holds a mic when your mic is on.\n" +
+                             "\n" +
+                             "They only listen. They never change what listeners hear.\n" +
+                             "To turn all movement off: Settings → Appearance → Animations.",
+                    IconKind = PackIconKind.RobotOutline
+                },
+                new TroubleshootingItem
+                {
+                    Question = "❓ The robot dances but I hear nothing",
+                    Answer = "• Check the headphones icon on the deck. Crossed out means the deck is silent on your PC, but it still goes to the stream.\n" +
+                             "• In Caller mode while you are live, decks play only on the stream, not on your speakers.\n" +
+                             "• Check the Windows volume and the default output device.",
+                    IconKind = PackIconKind.VolumeOff
+                },
+                new TroubleshootingItem
+                {
+                    Question = "❓ Where is the Master volume?",
+                    Answer = "At the top of the window, next to the ON AIR sign. It sets how loud everything is on the stream (up to 200%).\n" +
+                             "100% suits most shows. The master limiter stops the stream from clipping.",
+                    IconKind = PackIconKind.VolumeHigh
+                },
+                new TroubleshootingItem
+                {
                     Question = "❓ Deck: pause then play",
-                    Answer = "Pause keeps your place: the deck shows PAUSED, and Play continues from the same second.\n" +
+                    Answer = "Pause keeps your place: the needle lifts, the deck shows 'Paused', and Play continues from the same second.\n" +
                              "Stop (■) goes back to the start of the song.\n" +
                              "Next (⏭) loads and plays the next song from the queue.\n" +
-                             "Repeat (🔁) plays the same song again without a gap, and the timer restarts from 0:00.",
+                             "Repeat (🔁) plays the same song again without a gap, and the timer starts over.",
                     IconKind = PackIconKind.PauseCircleOutline
                 },
                 new TroubleshootingItem
@@ -138,8 +166,7 @@ namespace FCZBroadcaster.Views
                              "• Drag a song from the queue onto Deck A or Deck B, or press ▶ next to a song.\n" +
                              "• Press ▶ on an empty deck and it takes the next song from the queue automatically.\n" +
                              "• When a deck finishes, the next song from the queue plays automatically (Auto-DJ).\n" +
-                             "• Shuffle / Repeat buttons are at the top right of each deck.\n" +
-                             "On small screens, scroll the Studio page down to see the whole queue.",
+                             "• Shuffle / Repeat buttons are at the top right of each deck.",
                     IconKind = PackIconKind.PlaylistMusic
                 },
                 new TroubleshootingItem
@@ -152,7 +179,7 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Show a custom 'now playing' title (e.g. 'Live: Evening Show')",
-                    Answer = "Live stats → type your title at the top → 'Send title'.\n" +
+                    Answer = "Live stats → Now playing → type your title under 'Custom title' → 'Send title'.\n" +
                              "Listeners see it in their players. Normally the next deck song replaces it.\n" +
                              "To keep it (e.g. your DJ name for the whole show): tick 'Lock title' under the box. Untick it to show song titles again.",
                     IconKind = PackIconKind.TextBoxEditOutline
@@ -170,7 +197,7 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Stream keeps dropping",
-                    Answer = "Servers → Automatic reconnection: keep it ON. The app retries by itself; other servers keep streaming meanwhile.\n" +
+                    Answer = "Servers → 'Reconnect when a server drops': keep it ON. The app retries by itself; other servers keep streaming meanwhile.\n" +
                              "If it happens often: lower the bitrate in Quality & recording (e.g. 96 kbps), and use a wired connection if possible.\n" +
                              "Logs → 'Broadcast sessions' shows drops and reconnects.",
                     IconKind = PackIconKind.Autorenew
@@ -186,7 +213,8 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Recording my show",
-                    Answer = "• Header → REC starts and stops recording; it shows the recording time while recording.\n" +
+                    Answer = "• REC at the top starts and stops recording. While recording, a small tape recorder turns there next to the time.\n" +
+                             "• Quality & recording has the same control with the big cassette.\n" +
                              "• Quality & recording → choose the folder, format (MP3 / WAV) and MP3 bitrate.\n" +
                              "• Turn on 'Record automatically when I go live' to never forget.\n" +
                              "Files are named Prefix_YYYYMMDD_HHMMSS.",
@@ -202,7 +230,8 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Change the theme (light / dark)",
-                    Answer = "Settings → Appearance → click a theme. It changes instantly.\n" +
+                    Answer = "The sun / moon switch at the top flips between light and dark.\n" +
+                             "Settings → Appearance → click a theme for other colours. It changes instantly.\n" +
                              "Light: Cream (default), White, White – Teal, Cream – Rose. Dark: FCZ Cyan, Teal, Blue, Violet, Amber, Rose.",
                     IconKind = PackIconKind.Palette
                 },
@@ -231,8 +260,10 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Chatroom panel: resize, hide, second tab",
-                    Answer = "• Drag the thin bar on the left edge of the chatroom to make it wider or narrower.\n" +
-                             "• » collapses it to a strip; click the strip to bring it back (hotkey Ctrl+Alt+C).\n" +
+                    Answer = "• The chatroom is hidden the first time you open this version. Click the CHATROOM strip on the right edge to open it. Your choice is remembered.\n" +
+                             "• Drag the thin bar on the left edge of the chatroom to make it wider or narrower.\n" +
+                             "• » collapses it to a strip; click the strip to bring it back (hotkey Ctrl+Alt+C). You stay signed in.\n" +
+                             "• When the chatroom is very wide, the speakers beside the decks step aside to make room.\n" +
                              "• Settings → Chatroom panel: set the name and address of the second tab, then 'Apply chatroom'.",
                     IconKind = PackIconKind.ChatProcessingOutline
                 },
@@ -255,7 +286,9 @@ namespace FCZBroadcaster.Views
                 new TroubleshootingItem
                 {
                     Question = "❓ Audio stutters or the PC is slow",
-                    Answer = "• Close heavy apps (games, many browser tabs).\n" +
+                    Answer = "• Settings → Appearance → turn 'Animations' off. This stops the turntables, robot and page effects.\n" +
+                             "• Hide the chatroom until you need it. It is only loaded when you open it.\n" +
+                             "• Close heavy apps (games, many browser tabs).\n" +
                              "• Use a lower bitrate in Quality & recording.\n" +
                              "• Turn off voice effects you don't use (Audio & effects).\n" +
                              "• The status bar at the bottom shows CPU and RAM use.",
@@ -282,19 +315,18 @@ namespace FCZBroadcaster.Views
                 {
                     Question = "ℹ️ Version " + AppConstants.Version + " - What's New?",
                     Answer = "v" + AppConstants.Version + " Highlights:\n" +
+                             "✅ New DJ booth design: spinning turntables, pumping speakers and a dancing robot that follow your real music and mic\n" +
+                             "✅ Animated pages, and an ON AIR sign that lights up\n" +
+                             "✅ Small Go Live / Stop button and small mic controls; caller controls slide open in Caller mode\n" +
+                             "✅ Round mic button for callers\n" +
+                             "✅ Master volume and light / dark switch at the top of every page\n" +
+                             "✅ A tape recorder turns at the top while you record\n" +
+                             "✅ Chatroom is hidden on first start and loads only when you open it, so the app uses less memory\n" +
+                             "✅ 'Animations' switch in Settings for slow PCs\n" +
                              "✅ Lock title: keep your DJ name (or any custom title) on listeners' players\n" +
                              "✅ Repeat plays the song again with no gap\n" +
-                             "✅ Deck timers follow what you actually hear, right to the end of the song\n" +
-                             "✅ Fixed decks sometimes freezing or the timer stopping when songs change (Normal and Caller mode)\n" +
-                             "✅ Easy Studio screen: Go live, mic, Normal/Caller mode, decks and queue in one place\n" +
-                             "✅ Caller controls inside the Microphone card in Caller mode\n" +
-                             "✅ Your on-air profile (RJ / DJ name and picture) in the header\n" +
-                             "✅ Light Cream theme by default, dark themes in Settings → Appearance\n" +
-                             "✅ Full-height chatroom on the right, compact menu that folds to icons\n" +
-                             "✅ Settings save automatically\n" +
-                             "✅ Deck pause → play resumes from the same spot\n" +
-                             "✅ Switching Caller → Normal keeps the song playing\n" +
-                             "✅ Minimize-to-tray is off by default; the app always opens on Studio\n\n" +
+                             "✅ Deck timers follow what you actually hear; fixed decks freezing when songs change\n" +
+                             "✅ Fixed mic volume, caller volume and voice effects going back to default when the app opens\n\n" +
                              "Check your version: About page, or the title bar.",
                     IconKind = PackIconKind.Update
                 }
