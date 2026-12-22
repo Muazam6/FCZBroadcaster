@@ -1,0 +1,113 @@
+<Window x:Class="FCZBroadcaster.Views.HowToUseVideoDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="How to Use - Video Tutorial"
+        Width="1000" Height="700"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Style="{StaticResource StudioDialogWindow}"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Style="{StaticResource StudioDialogHeader}">
+            <DockPanel>
+                <Border Style="{StaticResource StudioDialogHeaderIcon}">
+                    <materialDesign:PackIcon Kind="PlayCircleOutline" Width="26" Height="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="How to Use — Video Tutorial" Style="{StaticResource StudioDialogTitle}"/>
+                    <TextBlock Text="Watch this video to learn how to use FCZ Broadcaster" Style="{StaticResource StudioDialogSubtitle}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Video Player -->
+        <Border Grid.Row="1" 
+                Margin="20,18,20,16"
+                BorderBrush="{DynamicResource PolishCardBorderBrush}" 
+                BorderThickness="1"
+                Background="Black"
+                CornerRadius="10"
+                ClipToBounds="True">
+            <Grid>
+                <wv2:WebView2 x:Name="VideoWebView"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Stretch"
+                             NavigationCompleted="VideoWebView_NavigationCompleted"/>
+                
+                <!-- Loading Indicator -->
+                <StackPanel x:Name="LoadingPanel" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"
+                           Visibility="Visible"
+                           Background="#80000000">
+                    <ProgressBar IsIndeterminate="True" 
+                                 Width="200" 
+                                 Height="6"
+                                 Margin="0,0,0,15"
+                                 Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                    <TextBlock Text="Loading video..." 
+                              FontSize="14" 
+                              Opacity="0.9"
+                              Foreground="White"
+                              HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <!-- Error Message -->
+                <StackPanel x:Name="ErrorPanel" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed"
+                           Background="#80000000">
+                    <materialDesign:PackIcon Kind="AlertCircle" 
+                                           Width="48" 
+                                           Height="48" 
+                                           Foreground="#E53935"
+                                           Margin="0,0,0,10"/>
+                    <TextBlock Text="Failed to load video" 
+                              FontSize="16" 
+                              FontWeight="SemiBold"
+                              Foreground="White"
+                              Margin="0,0,0,5"
+                              HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ErrorTextBlock" 
+                              Text="" 
+                              FontSize="12" 
+                              Opacity="0.9"
+                              Foreground="White"
+                              TextWrapping="Wrap"
+                              MaxWidth="400"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center"
+                              Margin="0,0,0,15"/>
+                    <Button Content="Retry" 
+                           Style="{StaticResource MaterialDesignRaisedButton}"
+                           Click="RetryButton_Click"
+                           Width="100"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource StudioDialogFooter}">
+            <Button Content="Close"
+                    Style="{StaticResource StudioDialogPrimaryButton}"
+                    HorizontalAlignment="Right"
+                    IsCancel="True"
+                    Click="CloseButton_Click"/>
+        </Border>
+    </Grid>
+</Window>
+

@@ -1,0 +1,152 @@
+<Window x:Class="FCZBroadcaster.Views.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="About FCZ Broadcaster"
+        Width="620" Height="660"
+        MinWidth="520" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Style="{StaticResource StudioDialogWindow}"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Brand header -->
+        <Border Grid.Row="0" Style="{StaticResource StudioDialogHeader}" Padding="24,20">
+            <DockPanel>
+                <Border DockPanel.Dock="Left" Background="White" CornerRadius="14" Padding="12,8" Margin="0,0,18,0" VerticalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.3" Color="Black"/>
+                    </Border.Effect>
+                    <Image Source="/Resources/logo_badge.png" Height="62" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="FCZ Broadcaster" Style="{StaticResource StudioDialogTitle}" FontSize="24"/>
+                    <TextBlock Text="Professional broadcasting for FriendChatZone" Style="{StaticResource StudioDialogSubtitle}" FontSize="12.5"/>
+                    <Border Background="#30FFFFFF" CornerRadius="10" Padding="10,3" Margin="0,10,0,0" HorizontalAlignment="Left">
+                        <TextBlock x:Name="VersionTextBlock" Text="3.1.1 Studio Edition" Foreground="White" FontSize="11.5" FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="22,18,22,8">
+                <TextBlock Text="A professional audio broadcasting studio for live shows, music playback and real-time mixing — built for FriendChatZone RJs and DJs."
+                           Style="{StaticResource StudioHintText}" FontSize="13" LineHeight="20" Margin="2,0,2,16"/>
+
+                <!-- What's new -->
+                <Border Style="{StaticResource StudioFormSection}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <materialDesign:PackIcon Kind="StarFourPoints" Width="16" Height="16" Foreground="{DynamicResource StudioAccent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="WHAT'S NEW" Style="{StaticResource StudioFormSectionTitle}" Margin="0"/>
+                        </StackPanel>
+                        <ItemsControl>
+                            <ItemsControl.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Margin" Value="0,3"/>
+                                    <Setter Property="TextWrapping" Value="Wrap"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+                                </Style>
+                            </ItemsControl.Resources>
+                            <TextBlock Text="✅ Easy Studio screen: decks, mic, Normal/Caller mode and Go Live in one place"/>
+                            <TextBlock Text="✅ Your on-air profile (RJ / DJ name and picture) in the header"/>
+                            <TextBlock Text="✅ Light Cream theme by default, dark themes in Settings"/>
+                            <TextBlock Text="✅ Full-height chatroom and a compact menu"/>
+                            <TextBlock Text="✅ Deck pause → play resumes; Caller → Normal keeps the song playing"/>
+                            <TextBlock Text="✅ Settings save automatically"/>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Features -->
+                <Border Style="{StaticResource StudioFormSection}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <materialDesign:PackIcon Kind="ViewDashboardOutline" Width="16" Height="16" Foreground="{DynamicResource StudioAccent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="FEATURES" Style="{StaticResource StudioFormSectionTitle}" Margin="0"/>
+                        </StackPanel>
+                        <UniformGrid Columns="2">
+                            <UniformGrid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Margin" Value="0,3,8,3"/>
+                                    <Setter Property="TextWrapping" Value="Wrap"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+                                </Style>
+                            </UniformGrid.Resources>
+                            <TextBlock Text="• Dual decks with auto-DJ playlist"/>
+                            <TextBlock Text="• Icecast &amp; Shoutcast streaming"/>
+                            <TextBlock Text="• Mic, music &amp; Chrome mixer"/>
+                            <TextBlock Text="• Auto-duck music when speaking"/>
+                            <TextBlock Text="• MP3 / WAV show recording"/>
+                            <TextBlock Text="• 10-band broadcast EQ"/>
+                            <TextBlock Text="• DJ voice effects"/>
+                            <TextBlock Text="• Normal &amp; Caller Show modes"/>
+                            <TextBlock Text="• Dual chatrooms built in"/>
+                            <TextBlock Text="• Play history &amp; re-add songs"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Credits -->
+                <Border Style="{StaticResource StudioFormSection}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="Concept &amp; Led By" FontStyle="Italic" FontSize="11.5" Foreground="{DynamicResource StudioInkSoft}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="RJ Head Dhanak" FontSize="17" FontWeight="Bold" Foreground="#E91E63" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="Design By" FontStyle="Italic" FontSize="11.5" Foreground="{DynamicResource StudioInkSoft}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Parizaad (Muazam_Khan)" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource StudioInk}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,4,0,6">
+                    <materialDesign:PackIcon Kind="EmailOutline" Width="15" Height="15" Foreground="{DynamicResource StudioAccent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="EmailTextBlock"
+                               Text="friendchatzone@outlook.com"
+                               FontSize="13"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource StudioAccent}"
+                               Cursor="Hand">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="TextDecorations" Value="Underline"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <TextBlock Text="© 2026 FriendChatZone. All rights reserved.  •  .NET • WPF • NAudio • Material Design"
+                           FontSize="10.5" HorizontalAlignment="Center" Foreground="{DynamicResource StudioInkSoft}" Margin="0,0,0,6"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Style="{StaticResource StudioDialogFooter}">
+            <Button Content="Close"
+                    Style="{StaticResource StudioDialogPrimaryButton}"
+                    HorizontalAlignment="Right"
+                    IsCancel="True"
+                    Click="CloseButton_Click"/>
+        </Border>
+    </Grid>
+</Window>

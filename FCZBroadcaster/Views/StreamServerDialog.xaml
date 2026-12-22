@@ -1,0 +1,169 @@
+<Window x:Class="FCZBroadcaster.Views.StreamServerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Server connection"
+        Height="700" Width="580" MinHeight="520" MinWidth="500"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource StudioDialogWindow}"
+        Background="{DynamicResource StudioBg1}"
+        ResizeMode="CanResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="24,20,24,16" BorderBrush="{DynamicResource StudioStrokeSoft}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource StudioAccentSoft}" Margin="0,0,14,0">
+                    <materialDesign:PackIcon Kind="AccessPointNetwork" Width="22" Height="22" Foreground="{DynamicResource StudioAccent}"
+                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderTitle" Text="Add server" Style="{StaticResource PageTitle}" FontSize="18"/>
+                    <TextBlock Text="Enter the source details from your Icecast or Shoutcast host." Style="{StaticResource BodySoft}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,18,24,10">
+
+                <TextBlock Text="Connection name" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="NameTextBox" Style="{StaticResource StudioTextBox}" MaxLength="80"
+                         ToolTip="A name you recognise, e.g. 'FCZ main stream'"/>
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Server type" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="ServerTypeComboBox" Style="{StaticResource StudioComboBox}" SelectedIndex="0"
+                                  SelectionChanged="ServerTypeComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Icecast 2"/>
+                            <ComboBoxItem Content="Shoutcast (v1 / v2)"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Enabled" Style="{StaticResource FieldLabel}"/>
+                        <DockPanel Height="36">
+                            <ToggleButton x:Name="EnabledToggle" Style="{StaticResource StudioSwitch}" IsChecked="True" DockPanel.Dock="Left"/>
+                            <TextBlock Text="Go live on this server" Style="{StaticResource BodySoft}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Server hostname or IP" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="HostnameTextBox" Style="{StaticResource StudioTextBox}" MaxLength="253"
+                                 ToolTip="e.g. stream.example.com or 203.0.113.10 (a pasted http://host:port/ is fine)"
+                                 LostFocus="HostnameTextBox_LostFocus"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Port" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="PortTextBox" Style="{StaticResource StudioTextBox}" MaxLength="5" Text="8000"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="PortHintTextBlock" Style="{StaticResource FieldHint}" Visibility="Collapsed"/>
+
+                <StackPanel x:Name="IcecastFields" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Mount point" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="MountTextBox" Style="{StaticResource StudioTextBox}" MaxLength="120" Text="/stream"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Username" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="UsernameTextBox" Style="{StaticResource StudioTextBox}" MaxLength="80" Text="source"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource FieldHint}" Text="Icecast source accounts are usually 'source'. The mount point starts with '/'."/>
+                </StackPanel>
+
+                <TextBlock x:Name="ShoutcastHintTextBlock" Style="{StaticResource FieldHint}" Visibility="Collapsed" Margin="0,10,0,0"
+                           Text="Shoutcast v2: enter the stream ID as the mount (e.g. 1) or use 'password:#1'. Use the source port your host gave you (often listener port + 1)."/>
+                <StackPanel x:Name="ShoutcastSidPanel" Visibility="Collapsed" Margin="0,10,0,0">
+                    <TextBlock Text="Stream ID (Shoutcast v2, optional)" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="SidTextBox" Style="{StaticResource StudioTextBox}" MaxLength="4" Width="120" HorizontalAlignment="Left"
+                             PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                </StackPanel>
+
+                <TextBlock Text="Password" Style="{StaticResource FieldLabel}" Margin="0,14,0,6"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <PasswordBox x:Name="PasswordBox" Style="{StaticResource StudioPasswordBox}" PasswordChanged="PasswordBox_PasswordChanged"/>
+                    <TextBox x:Name="PasswordVisibleBox" Style="{StaticResource StudioTextBox}" Visibility="Collapsed" TextChanged="PasswordVisibleBox_TextChanged"/>
+                    <ToggleButton x:Name="ShowPasswordToggle" Grid.Column="1" Style="{StaticResource ChipToggle}" Margin="8,0,0,0" Width="40" Padding="0"
+                                  ToolTip="Show / hide password" Checked="ShowPasswordToggle_Changed" Unchecked="ShowPasswordToggle_Changed">
+                        <materialDesign:PackIcon Kind="EyeOutline" Width="16" Height="16"/>
+                    </ToggleButton>
+                </Grid>
+                <TextBlock Style="{StaticResource FieldHint}" Text="Stored encrypted for your Windows account (DPAPI). It is never written to logs."/>
+
+                <Border Style="{StaticResource Divider}"/>
+
+                <DockPanel>
+                    <ToggleButton x:Name="AutoReconnectCheckBox" Style="{StaticResource StudioSwitch}" IsChecked="True" DockPanel.Dock="Right"/>
+                    <StackPanel>
+                        <TextBlock Text="Reconnect automatically" Style="{StaticResource CardTitle}" FontSize="13"/>
+                        <TextBlock Style="{StaticResource BodySoft}" Text="If the connection drops, retry using the policy on the Server Connections page."/>
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Style="{StaticResource InnerPanel}" Margin="0,16,0,0">
+                    <DockPanel>
+                        <materialDesign:PackIcon Kind="InformationOutline" Width="16" Height="16" Foreground="{DynamicResource StudioAccent}" Margin="0,1,10,0" VerticalAlignment="Top"/>
+                        <TextBlock Style="{StaticResource BodySoft}">
+                            All servers receive the same stream. Bitrate, sample rate and channels are set on the
+                            <Run Text="Encoder Settings" FontWeight="SemiBold" Foreground="{DynamicResource StudioInk}"/> page.
+                        </TextBlock>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="TestResultPanel" Style="{StaticResource InnerPanel}" Margin="0,12,0,0" Visibility="Collapsed">
+                    <DockPanel>
+                        <materialDesign:PackIcon x:Name="TestResultIcon" Kind="CheckCircle" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                        <TextBlock x:Name="TestResultText" Style="{StaticResource BodySoft}" Foreground="{DynamicResource StudioInk}"/>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Padding="24,14" Background="{DynamicResource StudioBg0}" BorderBrush="{DynamicResource StudioStrokeSoft}" BorderThickness="0,1,0,0">
+            <DockPanel LastChildFill="False">
+                <Button x:Name="TestButton" DockPanel.Dock="Left" Style="{StaticResource BtnSecondary}" Click="TestStreamButton_Click"
+                        ToolTip="Logs in with these details (the same way Go Live does) and disconnects again">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="LanConnect" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TestButtonText" Text="Test connection" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}" Content="Save" MinWidth="96" IsDefault="True" Click="OkButton_Click"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource BtnGhost}" Content="Cancel" MinWidth="80" Margin="0,0,8,0" IsCancel="True" Click="CancelButton_Click"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

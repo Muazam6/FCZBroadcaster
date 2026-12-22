@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linker>
+  <!-- WPF / Material Design -->
+  <assembly fullname="PresentationFramework" preserve="all" />
+  <assembly fullname="PresentationCore" preserve="all" />
+  <assembly fullname="WindowsBase" preserve="all" />
+  <assembly fullname="System.Xaml" preserve="all" />
+  <assembly fullname="MaterialDesignThemes.Wpf" preserve="all" />
+  <assembly fullname="MaterialDesignColors" preserve="all" />
+  <assembly fullname="Microsoft.Xaml.Behaviors" preserve="all" />
+  <!-- Audio -->
+  <assembly fullname="NAudio" preserve="all" />
+  <assembly fullname="NAudio.Core" preserve="all" />
+  <assembly fullname="NAudio.Wasapi" preserve="all" />
+  <assembly fullname="NAudio.Lame" preserve="all" />
+  <assembly fullname="NAudio.WinMM" preserve="all" />
+  <!-- WebView2 -->
+  <assembly fullname="Microsoft.Web.WebView2.Core" preserve="all" />
+  <assembly fullname="Microsoft.Web.WebView2.Wpf" preserve="all" />
+  <!-- App -->
+  <assembly fullname="FCZBroadcaster" preserve="all" />
+</linker>

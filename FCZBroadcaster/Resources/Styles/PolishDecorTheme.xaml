@@ -1,0 +1,247 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <!-- Studio console palette (light broadcast desk — not generic AI dark UI) -->
+    <SolidColorBrush x:Key="StudioInk" Color="#1B2838"/>
+    <SolidColorBrush x:Key="StudioInkSoft" Color="#4A5F73"/>
+    <SolidColorBrush x:Key="StudioAccent" Color="#07617E"/>
+    <SolidColorBrush x:Key="StudioAccentLight" Color="#E8F4F8"/>
+    <SolidColorBrush x:Key="StudioWarm" Color="#B84A62"/>
+    <SolidColorBrush x:Key="StudioLive" Color="#C0392B"/>
+    <SolidColorBrush x:Key="StudioSignal" Color="#1E8E5A"/>
+    <SolidColorBrush x:Key="StudioDeck2" Color="#C06820"/>
+    <SolidColorBrush x:Key="StudioBorder" Color="#D4DEE6"/>
+    <SolidColorBrush x:Key="StudioDivider" Color="#E8EEF2"/>
+    <SolidColorBrush x:Key="StudioStatusFooterBg" Color="#F0F4F7"/>
+    <SolidColorBrush x:Key="StudioLiveBadgeBg" Color="#E8EEF2"/>
+    <SolidColorBrush x:Key="StudioDataGridHeaderBg" Color="#F0F5F8"/>
+    <SolidColorBrush x:Key="StudioDataGridAltRow" Color="#0A07617E"/>
+    <SolidColorBrush x:Key="StudioDataGridHover" Color="#1207617E"/>
+    <SolidColorBrush x:Key="StudioDataGridSelected" Color="#1A07617E"/>
+    <SolidColorBrush x:Key="StudioDeckToggleBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="StudioDeckToggleHover" Color="#E8F4F8"/>
+    <SolidColorBrush x:Key="StudioMutedText" Color="#9E9E9E"/>
+    <SolidColorBrush x:Key="StudioMicAccent" Color="#1976D2"/>
+    <SolidColorBrush x:Key="StudioChromeAccent" Color="#2196F3"/>
+    <SolidColorBrush x:Key="StudioPrimary" Color="#07617E"/>
+    <SolidColorBrush x:Key="StudioAccentBright" Color="#03ADD8"/>
+    <SolidColorBrush x:Key="StudioDialogBackground" Color="#F8FAFB"/>
+    <LinearGradientBrush x:Key="StudioHeaderGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#07617E" Offset="0"/>
+        <GradientStop Color="#058AA8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PolishWorkspaceGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F8FAFB" Offset="0"/>
+        <GradientStop Color="#EEF3F6" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Kept for ThemeService swap; default transparent = zero paint cost -->
+    <SolidColorBrush x:Key="PolishWashCool" Color="#00000000"/>
+    <SolidColorBrush x:Key="PolishWashWarm" Color="#00000000"/>
+    <SolidColorBrush x:Key="PolishWaveTileBrush" Color="#00000000"/>
+
+    <SolidColorBrush x:Key="PolishCardFrost" Color="#FDFEFE"/>
+    <SolidColorBrush x:Key="PolishCardBorderBrush" Color="#D4DEE6"/>
+    <SolidColorBrush x:Key="PolishSplitterBrush" Color="#CBD5DE"/>
+
+    <LinearGradientBrush x:Key="PolishCardSurface" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#F9FBFC" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Section title row (icon + label + optional right content) -->
+    <Style x:Key="StudioSectionHeader" TargetType="DockPanel">
+        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="LastChildFill" Value="False"/>
+    </Style>
+
+    <Style x:Key="StudioSectionTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="StudioSectionIcon" TargetType="materialDesign:PackIcon">
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Height" Value="18"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+    </Style>
+
+    <!-- Panel cards — flat studio surface, no tiled wave repaint per card -->
+    <Style TargetType="materialDesign:Card">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PolishCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0"/>
+        <Setter Property="Padding" Value="14"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="materialDesign:Card">
+                    <Border x:Name="CardBorder"
+                            Background="{DynamicResource PolishCardSurface}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="14"
+                            ClipToBounds="True"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                        <ContentPresenter/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="StudioPanelCard" TargetType="materialDesign:Card" BasedOn="{StaticResource {x:Type materialDesign:Card}}">
+        <Setter Property="Margin" Value="0,0,0,14"/>
+        <Setter Property="Padding" Value="16"/>
+    </Style>
+
+    <Style x:Key="StudioDeckCard" TargetType="materialDesign:Card" BasedOn="{StaticResource {x:Type materialDesign:Card}}">
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0"/>
+    </Style>
+
+    <Style x:Key="StudioDeck1Card" TargetType="materialDesign:Card" BasedOn="{StaticResource StudioDeckCard}">
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderThickness" Value="1,1,1,1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="materialDesign:Card">
+                    <Border Background="{DynamicResource PolishCardSurface}"
+                            BorderBrush="{DynamicResource StudioAccent}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="6"
+                            ClipToBounds="True">
+                        <Grid>
+                            <Border Width="3" HorizontalAlignment="Left" Background="{DynamicResource StudioAccent}" CornerRadius="6,0,0,6"/>
+                            <ContentPresenter Margin="4,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="StudioDeck2Card" TargetType="materialDesign:Card" BasedOn="{StaticResource StudioDeckCard}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="materialDesign:Card">
+                    <Border Background="{DynamicResource PolishCardSurface}"
+                            BorderBrush="{DynamicResource StudioDeck2}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="6"
+                            ClipToBounds="True">
+                        <Grid>
+                            <Border Width="3" HorizontalAlignment="Left" Background="{DynamicResource StudioDeck2}" CornerRadius="6,0,0,6"/>
+                            <ContentPresenter Margin="4,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="GridSplitter">
+        <Setter Property="Background" Value="{DynamicResource PolishSplitterBrush}"/>
+        <Setter Property="ShowsPreview" Value="False"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style TargetType="ScrollViewer">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <Style TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <Style TargetType="TabItem" BasedOn="{StaticResource MaterialDesignTabItem}">
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInkSoft}"/>
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="RowBackground" Value="Transparent"/>
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource StudioDataGridAltRow}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource StudioDivider}"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource StudioDataGridHeaderBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="8,6"/>
+    </Style>
+
+    <Style TargetType="DataGridRow">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource StudioDataGridHover}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource StudioDataGridSelected}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioDivider}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource StudioDataGridSelected}"/>
+                <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <Style TargetType="StackPanel">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <Style TargetType="Grid">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- Compact transport buttons for decks -->
+    <Style x:Key="StudioTransportButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+</ResourceDictionary>

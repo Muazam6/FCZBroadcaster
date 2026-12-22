@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCZ Broadcaster — Light Polish UI Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, 'Segoe UI', sans-serif; background: #eceff4; min-height: 100vh; }
+
+    .banner {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 99;
+      background: #fff; border: 1px solid #c5d4e8; padding: 8px 18px; border-radius: 999px;
+      font-size: 12px; color: #1976D2; font-weight: 600; box-shadow: 0 2px 12px rgba(25,118,210,0.12);
+    }
+
+    .app { display: grid; grid-template-rows: 56px 1fr 40px; height: 100vh; padding: 8px; gap: 8px; }
+    .header {
+      background: linear-gradient(90deg, #1976D2, #1565C0); color: #fff; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+      box-shadow: 0 2px 8px rgba(25,118,210,0.35);
+    }
+    .header h1 { font-size: 16px; font-weight: 800; }
+    .header h1 span { font-weight: 500; opacity: 0.9; }
+
+    /* Workspace: light grey + subtle curves BEHIND white cards */
+    .workspace {
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(135deg, #f8fafc, #eef2f8 45%, #f4f6fa);
+    }
+    .workspace svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .columns {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: 220px 1fr 360px; gap: 8px; padding: 10px; height: 100%;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #fff, #fafbfd);
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 11px; font-weight: 800; color: #1A237E; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .card.accent-top { border-top: 3px solid #1976D2; }
+    .card.accent-green { border-top: 3px solid #4CAF50; }
+
+    .btn-live {
+      width: 100%; padding: 10px; border: none; border-radius: 10px;
+      background: #1976D2; color: #fff; font-weight: 800; font-size: 12px;
+    }
+
+    .faders { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+    .fader { text-align: center; font-size: 9px; font-weight: 700; color: #607080; }
+    .track { width: 8px; height: 80px; background: #e8edf3; border-radius: 99px; margin: 4px auto; position: relative; }
+    .fill { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 99px; background: #1976D2; height: 75%; }
+
+    .chat {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; height: 100%;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .tabs { display: flex; gap: 4px; padding: 8px; background: #f5f7fa; border-bottom: 1px solid #e8ecf0; }
+    .tab { padding: 6px 12px; font-size: 11px; font-weight: 600; border-radius: 8px 8px 0 0; color: #789; }
+    .tab.on { background: #fff; color: #1976D2; border: 1px solid #e0e0e0; border-bottom: none; }
+    .chat-body { flex: 1; display: grid; place-items: center; color: #9aa; font-size: 13px; background: #fff; }
+
+    .deck { border-left: 3px solid #1976D2; }
+    .status {
+      background: #E3F2FD; border-radius: 10px; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 14px; font-size: 12px; color: #1565C0;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">Light theme kept — white cards polished with soft curves behind (preview)</div>
+
+  <div class="app">
+    <header class="header">
+      <h1>FriendChatZone <span>Broadcaster v1.0.7</span></h1>
+      <div style="font-size:11px">NORMAL ● CALLER &nbsp;|&nbsp; RJ Head Dhanak</div>
+    </header>
+
+    <div class="workspace">
+      <svg viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20,100 Q300,10 550,80 T1150,50 L1150,0 L-20,0 Z" fill="rgba(25,118,210,0.07)"/>
+        <path d="M0,350 Q400,260 650,330 T1200,280 L1200,700 L0,700 Z" fill="rgba(176,190,197,0.12)"/>
+        <ellipse cx="980" cy="580" rx="200" ry="120" fill="rgba(212,175,122,0.1)"/>
+        <path d="M500,30 Q720,180 590,340 Q460,220 500,30 Z" fill="rgba(200,230,201,0.15)"/>
+      </svg>
+
+      <div class="columns">
+        <div>
+          <div class="card accent-top">
+            <h3>Broadcast</h3>
+            <button class="btn-live">GO LIVE</button>
+          </div>
+          <div class="card accent-green">
+            <h3>Audio</h3>
+            <div class="faders">
+              <div class="fader">MASTER<div class="track"><div class="fill"></div></div></div>
+              <div class="fader">MIC<div class="track"><div class="fill" style="height:55%;background:#4CAF50"></div></div></div>
+              <div class="fader">CHROME<div class="track"><div class="fill" style="height:70%;background:#D4AF7A"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat">
+          <div class="tabs"><div class="tab on">FriendChatZone</div><div class="tab">MixChatRoom</div></div>
+          <div class="chat-body">White chatroom area (unchanged)</div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Playlist + Decks</h3>
+            <div style="font-size:11px;padding:6px;background:#f8fafc;border-radius:6px;margin-bottom:6px">Summer Nights — 3:42</div>
+            <div class="card deck" style="margin-top:8px">
+              <strong style="font-size:11px;color:#1976D2">DECK 1</strong> Summer Nights
+            </div>
+            <div class="card deck" style="border-left-color:#E91E63">
+              <strong style="font-size:11px;color:#E91E63">DECK 2</strong> City Lights
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="status">
+      <span>Ready</span>
+      <span>Streaming: Offline</span>
+    </footer>
+  </div>
+</body>
+</html>

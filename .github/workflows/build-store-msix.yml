@@ -1,0 +1,28 @@
+name: Build Store MSIX (no Visual Studio)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-msix:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build MSIX package
+        shell: pwsh
+        working-directory: FCZBroadcaster/store-packaging
+        run: ./build_store_msix_no_vs.ps1 -Configuration Release -Version "2.0.1.0"
+
+      - name: Upload MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FCZBroadcaster-Store-v2.0.1-msix
+          path: FCZBroadcaster/store-packaging/output/*.msix
+          if-no-files-found: error

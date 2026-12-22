@@ -1,0 +1,49 @@
+END USER LICENSE AGREEMENT (EULA)
+
+FriendChatZone Broadcaster
+
+IMPORTANT - READ CAREFULLY:
+
+This End User License Agreement ("EULA") is a legal agreement between you (either an individual or a single entity) and FriendChatZone for the FriendChatZone Broadcaster software product identified above, which includes computer software and may include associated media, printed materials, and "online" or electronic documentation ("SOFTWARE PRODUCT").
+
+By installing, copying, or otherwise using the SOFTWARE PRODUCT, you agree to be bound by the terms of this EULA. If you do not agree to the terms of this EULA, do not install or use the SOFTWARE PRODUCT.
+
+1. GRANT OF LICENSE
+
+Subject to the terms and conditions of this EULA, FriendChatZone grants you a limited, non-exclusive, non-transferable license to install and use the SOFTWARE PRODUCT on your personal computer or workstation for your personal, non-commercial use.
+
+2. RESTRICTIONS
+
+You may not:
+(a) reverse engineer, decompile, or disassemble the SOFTWARE PRODUCT;
+(b) rent, lease, or lend the SOFTWARE PRODUCT;
+(c) modify, adapt, alter, translate, or create derivative works of the SOFTWARE PRODUCT;
+(d) remove any proprietary notices or labels on the SOFTWARE PRODUCT; or
+(e) use the SOFTWARE PRODUCT for any commercial purpose without prior written consent from FriendChatZone.
+
+3. COPYRIGHT
+
+All title and copyrights in and to the SOFTWARE PRODUCT (including but not limited to any images, photographs, animations, video, audio, music, text, and "applets" incorporated into the SOFTWARE PRODUCT), the accompanying printed materials, and any copies of the SOFTWARE PRODUCT are owned by FriendChatZone or its suppliers. The SOFTWARE PRODUCT is protected by copyright laws and international copyright treaties, as well as other intellectual property laws and treaties.
+
+4. TERMINATION
+
+Without prejudice to any other rights, FriendChatZone may terminate this EULA if you fail to comply with the terms and conditions of this EULA. In such event, you must destroy all copies of the SOFTWARE PRODUCT and all of its component parts.
+
+5. NO WARRANTIES
+
+The SOFTWARE PRODUCT is provided "AS IS" without warranty of any kind, express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. The entire risk as to the quality and performance of the SOFTWARE PRODUCT is with you.
+
+6. LIMITATION OF LIABILITY
+
+In no event shall FriendChatZone be liable for any damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use of or inability to use the SOFTWARE PRODUCT, even if FriendChatZone has been advised of the possibility of such damages.
+
+7. CONTACT INFORMATION
+
+For questions regarding this license agreement, please contact:
+
+Email: friendchatzone@outlook.com
+
+Concept & Led By: RJ Head Dhanak
+Design By: Parizaad (Muazam_Khan)
+Owned & Managed by: Noorie
+

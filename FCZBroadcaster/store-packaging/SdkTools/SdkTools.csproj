@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Restores Windows SDK build tools (MakeAppx) without Visual Studio -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)..\packages</RestorePackagesPath>
+    <!-- Prevent SDK from auto-generating assembly attributes which can conflict when
+         other build steps also generate AssemblyInfo. We add a single AssemblyInfo.cs
+         file to provide these attributes. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1" />
+  </ItemGroup>
+</Project>

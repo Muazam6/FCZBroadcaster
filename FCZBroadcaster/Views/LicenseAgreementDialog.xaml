@@ -1,0 +1,173 @@
+<Window x:Class="FCZBroadcaster.Views.LicenseAgreementDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="License Agreement"
+        Width="700" Height="600"
+        MinWidth="600" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Style="{StaticResource StudioDialogWindow}"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Style="{StaticResource StudioDialogHeader}">
+            <DockPanel>
+                <Border Style="{StaticResource StudioDialogHeaderIcon}">
+                    <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="License Agreement" Style="{StaticResource StudioDialogTitle}"/>
+                    <TextBlock Text="Please read the following license agreement carefully" Style="{StaticResource StudioDialogSubtitle}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- License Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border Style="{StaticResource StudioFormSection}" Margin="20,18,20,12" Padding="24,20">
+            <StackPanel>
+                <TextBlock Text="END USER LICENSE AGREEMENT (EULA)" 
+                          FontSize="18" 
+                          FontWeight="Bold" 
+                          Margin="0,0,0,15"
+                          HorizontalAlignment="Center"/>
+                
+                <TextBlock Text="FriendChatZone Broadcaster" 
+                          FontSize="16" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,5"
+                          HorizontalAlignment="Center"/>
+                <TextBlock x:Name="LicenseVersionText" Text="Version 3.1.1 Studio Edition" 
+                          FontSize="13" 
+                          Opacity="0.8"
+                          Margin="0,0,0,20"
+                          HorizontalAlignment="Center"/>
+
+                <TextBlock Text="IMPORTANT - READ CAREFULLY:" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,0,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="This End User License Agreement (&quot;EULA&quot;) is a legal agreement between you (either an individual or a single entity) and FriendChatZone for the FriendChatZone Broadcaster software product identified above, which includes computer software and may include associated media, printed materials, and &quot;online&quot; or electronic documentation (&quot;SOFTWARE PRODUCT&quot;)."/>
+                </TextBlock>
+
+                <TextBlock Text="1. GRANT OF LICENSE" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="Subject to the terms and conditions of this EULA, FriendChatZone grants you a limited, non-exclusive, non-transferable license to install and use the SOFTWARE PRODUCT on your personal computer or workstation for your personal, non-commercial use."/>
+                </TextBlock>
+
+                <TextBlock Text="2. RESTRICTIONS" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="You may not: (a) reverse engineer, decompile, or disassemble the SOFTWARE PRODUCT; (b) rent, lease, or lend the SOFTWARE PRODUCT; (c) modify, adapt, alter, translate, or create derivative works of the SOFTWARE PRODUCT; (d) remove any proprietary notices or labels on the SOFTWARE PRODUCT; or (e) use the SOFTWARE PRODUCT for any commercial purpose without prior written consent from FriendChatZone."/>
+                </TextBlock>
+
+                <TextBlock Text="3. COPYRIGHT" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="All title and copyrights in and to the SOFTWARE PRODUCT (including but not limited to any images, photographs, animations, video, audio, music, text, and &quot;applets&quot; incorporated into the SOFTWARE PRODUCT), the accompanying printed materials, and any copies of the SOFTWARE PRODUCT are owned by FriendChatZone or its suppliers. The SOFTWARE PRODUCT is protected by copyright laws and international copyright treaties, as well as other intellectual property laws and treaties."/>
+                </TextBlock>
+
+                <TextBlock Text="4. TERMINATION" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="Without prejudice to any other rights, FriendChatZone may terminate this EULA if you fail to comply with the terms and conditions of this EULA. In such event, you must destroy all copies of the SOFTWARE PRODUCT and all of its component parts."/>
+                </TextBlock>
+
+                <TextBlock Text="5. NO WARRANTIES" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="The SOFTWARE PRODUCT is provided &quot;AS IS&quot; without warranty of any kind, express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. The entire risk as to the quality and performance of the SOFTWARE PRODUCT is with you."/>
+                </TextBlock>
+
+                <TextBlock Text="6. LIMITATION OF LIABILITY" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="In no event shall FriendChatZone be liable for any damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use of or inability to use the SOFTWARE PRODUCT, even if FriendChatZone has been advised of the possibility of such damages."/>
+                </TextBlock>
+
+                <TextBlock Text="7. CONTACT INFORMATION" 
+                          FontSize="14" 
+                          FontWeight="Bold" 
+                          Margin="0,15,0,10"/>
+                
+                <TextBlock TextWrapping="Wrap" 
+                          LineHeight="24" 
+                          Margin="0,0,0,15"
+                          Opacity="0.9">
+                    <Run Text="For questions regarding this license agreement, please contact:"/>
+                    <LineBreak/>
+                    <Run Text="Email: friendchatzone@outlook.com" FontWeight="SemiBold" Foreground="{DynamicResource StudioAccent}"/>
+                </TextBlock>
+            </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Style="{StaticResource StudioDialogFooter}">
+            <Button Content="Close"
+                    Style="{StaticResource StudioDialogPrimaryButton}"
+                    HorizontalAlignment="Right"
+                    IsCancel="True"
+                    Click="CloseButton_Click"/>
+        </Border>
+    </Grid>
+</Window>
+

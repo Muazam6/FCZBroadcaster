@@ -1,0 +1,665 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+    
+    <system:Boolean x:Key="True">True</system:Boolean>
+    <system:Boolean x:Key="False">False</system:Boolean>
+
+    <Style x:Key="CompactOutlinedTextBox"
+           TargetType="TextBox"
+           BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+        <Setter Property="materialDesign:HintAssist.IsFloating" Value="False"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <Trigger Property="materialDesign:TextFieldAssist.HasOutlinedTextField" Value="True">
+                <Setter Property="Padding" Value="8,4"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CompactOutlinedPasswordBox"
+           TargetType="PasswordBox"
+           BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}">
+        <Setter Property="materialDesign:HintAssist.IsFloating" Value="False"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <Trigger Property="materialDesign:TextFieldAssist.HasOutlinedTextField" Value="True">
+                <Setter Property="Padding" Value="8,4"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CompactOutlinedComboBox"
+           TargetType="ComboBox"
+           BasedOn="{StaticResource MaterialDesignOutlinedComboBox}">
+        <Setter Property="IsEditable" Value="False"/>
+        <Setter Property="materialDesign:HintAssist.IsFloating" Value="False"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <Trigger Property="materialDesign:TextFieldAssist.HasOutlinedTextField" Value="True">
+                <Setter Property="Padding" Value="8,4"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="StudioGoLiveButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+        <Setter Property="Height" Value="38"/>
+        <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Background" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0"/>
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="10"/>
+    </Style>
+
+    <Style x:Key="StudioStopButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+        <Setter Property="Height" Value="38"/>
+        <Setter Property="Width" Value="38"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="{StaticResource StudioLive}"/>
+        <Setter Property="BorderBrush" Value="#962D22"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp1"/>
+    </Style>
+
+    <Style x:Key="StudioStatusFooter" TargetType="Border">
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="Background" Value="{DynamicResource StudioStatusFooterBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    </Style>
+
+    <Style x:Key="StudioLiveBadge" TargetType="Border">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="8,3"/>
+        <Setter Property="Background" Value="{DynamicResource StudioLiveBadgeBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <Style x:Key="StudioFaderLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="StudioDeckLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+
+    <Style x:Key="PlaylistTrackGrid" TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="RowHeight" Value="40"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="GridLinesVisibility" Value="None"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="CanUserResizeRows" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="EnableRowVirtualization" Value="True"/>
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+    </Style>
+
+    <!-- Compact theme-aware DJ fader (Master / Mic / Chrome) -->
+    <Style x:Key="DjConsoleFader" TargetType="Slider">
+        <Setter Property="Orientation" Value="Vertical"/>
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="120"/>
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="IsDirectionReversed" Value="False"/>
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Border Background="{DynamicResource PolishCardSurface}"
+                            BorderBrush="{DynamicResource StudioBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="1,3">
+                        <Grid>
+                            <StackPanel Width="5" HorizontalAlignment="Left" Margin="1,8,0,8" IsHitTestVisible="False" Opacity="0.5">
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Right"/>
+                            </StackPanel>
+                            <StackPanel Width="5" HorizontalAlignment="Right" Margin="0,8,1,8" IsHitTestVisible="False" Opacity="0.5">
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="2" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left" Margin="0,0,0,9"/>
+                                <Rectangle Height="1" Width="4" Fill="{DynamicResource StudioInkSoft}" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                            <Border Width="3" HorizontalAlignment="Center" Margin="0,6"
+                                    Background="#2A333A" CornerRadius="1.5"
+                                    BorderBrush="{DynamicResource StudioBorder}" BorderThickness="0.5"/>
+                            <Track x:Name="PART_Track" Orientation="Vertical">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="18" Height="14" Cursor="SizeNS">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border CornerRadius="2.5" BorderThickness="1"
+                                                        BorderBrush="{DynamicResource StudioAccent}">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#4A5560" Offset="0"/>
+                                                            <GradientStop Color="#2F3840" Offset="0.45"/>
+                                                            <GradientStop Color="#1E252B" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <Border.Effect>
+                                                        <DropShadowEffect BlurRadius="3" ShadowDepth="1" Opacity="0.35" Color="#000000"/>
+                                                    </Border.Effect>
+                                                    <StackPanel VerticalAlignment="Center" Margin="2,1">
+                                                        <Rectangle Height="1" Fill="#8A949C" Margin="0,0.5" Opacity="0.8"/>
+                                                        <Rectangle Height="1.4" Fill="{DynamicResource StudioAccentBright}" Margin="0,0.8"/>
+                                                        <Rectangle Height="1" Fill="#8A949C" Margin="0,0.5" Opacity="0.8"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Compact horizontal DJ fader (Deck 1 / Deck 2 volume) -->
+    <Style x:Key="DjConsoleFaderHorizontal" TargetType="Slider">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Width" Value="96"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="Maximum" Value="1"/>
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Border Background="{DynamicResource PolishCardSurface}"
+                            BorderBrush="{DynamicResource StudioBorder}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Padding="4,2">
+                        <Grid>
+                            <!-- Tiny ticks top/bottom -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="6,0,6,0" IsHitTestVisible="False" Opacity="0.45">
+                                <Rectangle Width="1" Height="3" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="2" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="3" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="2" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="3" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="2" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="3" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="2" Fill="{DynamicResource StudioInkSoft}" Margin="0,0,7,0"/>
+                                <Rectangle Width="1" Height="3" Fill="{DynamicResource StudioInkSoft}"/>
+                            </StackPanel>
+
+                            <!-- Recessed horizontal slot -->
+                            <Border Height="3" VerticalAlignment="Center" Margin="2,0"
+                                    Background="#2A333A" CornerRadius="1.5"
+                                    BorderBrush="{DynamicResource StudioBorder}" BorderThickness="0.5"/>
+
+                            <Track x:Name="PART_Track" Orientation="Horizontal">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="14" Height="16" Cursor="SizeWE">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border CornerRadius="2.5" BorderThickness="1"
+                                                        BorderBrush="{DynamicResource StudioAccent}">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#4A5560" Offset="0"/>
+                                                            <GradientStop Color="#2F3840" Offset="0.45"/>
+                                                            <GradientStop Color="#1E252B" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <Border.Effect>
+                                                        <DropShadowEffect BlurRadius="3" ShadowDepth="1" Opacity="0.35" Color="#000000"/>
+                                                    </Border.Effect>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="1,2">
+                                                        <Rectangle Width="1" Fill="#8A949C" Margin="0.5,0" Opacity="0.8"/>
+                                                        <Rectangle Width="1.4" Fill="{DynamicResource StudioAccentBright}" Margin="0.8,0"/>
+                                                        <Rectangle Width="1" Fill="#8A949C" Margin="0.5,0" Opacity="0.8"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PlaylistTrackCellText" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="4,0"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+    </Style>
+
+    <!-- Advanced deck transport buttons -->
+    <Style x:Key="DeckTransportButton" TargetType="Button">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="2,0,0,0"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            SnapsToDevicePixels="True">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.22" Color="#000000"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.92"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.78"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="DeckPlayButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
+        <Setter Property="Background" Value="#0E8F6E"/>
+        <Setter Property="BorderBrush" Value="#0A6B52"/>
+    </Style>
+    <Style x:Key="DeckPauseButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
+        <Setter Property="Background" Value="#C9891A"/>
+        <Setter Property="BorderBrush" Value="#A06C12"/>
+    </Style>
+    <Style x:Key="DeckStopButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
+        <Setter Property="Background" Value="#C23B4A"/>
+        <Setter Property="BorderBrush" Value="#9A2E3A"/>
+    </Style>
+    <Style x:Key="DeckNextButton" TargetType="Button" BasedOn="{StaticResource DeckTransportButton}">
+        <Setter Property="Background" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+    </Style>
+
+    <Style x:Key="StudioDeckModeToggle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="4,0,0,0"/>
+        <Setter Property="Background" Value="{DynamicResource StudioDeckToggleBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioAccentLight}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioDeckToggleHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Settings page ================= -->
+
+    <Style x:Key="StudioSettingsCard" TargetType="materialDesign:Card" BasedOn="{StaticResource {x:Type materialDesign:Card}}">
+        <Setter Property="Padding" Value="18,16"/>
+        <Setter Property="Margin" Value="0,0,0,14"/>
+    </Style>
+
+    <Style x:Key="StudioIconBadge" TargetType="Border">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Background" Value="{DynamicResource StudioAccentLight}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource StudioAccent}"/>
+    </Style>
+
+    <Style x:Key="StudioSettingsTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+    </Style>
+
+    <Style x:Key="StudioSettingsSubtitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInkSoft}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,2,0,0"/>
+    </Style>
+
+    <Style x:Key="StudioSettingsDivider" TargetType="Border">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Background" Value="{DynamicResource StudioDivider}"/>
+        <Setter Property="Margin" Value="0,12,0,14"/>
+    </Style>
+
+    <Style x:Key="StudioFieldLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+
+    <Style x:Key="StudioHintText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInkSoft}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style x:Key="StudioInfoPanel" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource StudioAccentLight}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="12,10"/>
+    </Style>
+
+    <Style x:Key="StudioChip" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PolishCardFrost}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="9,3"/>
+        <Setter Property="Margin" Value="0,6,6,0"/>
+    </Style>
+
+    <!-- Theme gallery -->
+    <Style x:Key="StudioThemeGallery" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="2"/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Margin" Value="-4,0"/>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Margin" Value="4,0,4,8"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Grid>
+                                    <Border x:Name="Card"
+                                            CornerRadius="10"
+                                            Background="{DynamicResource PolishCardFrost}"
+                                            BorderBrush="{DynamicResource StudioBorder}"
+                                            BorderThickness="1"
+                                            Padding="0"
+                                            SnapsToDevicePixels="True">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <Border x:Name="Check"
+                                            Width="22" Height="22" CornerRadius="11"
+                                            Background="{DynamicResource StudioAccent}"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                                            Margin="0,6,6,0"
+                                            Visibility="Collapsed">
+                                        <materialDesign:PackIcon Kind="Check" Width="14" Height="14" Foreground="White"
+                                                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource StudioAccent}"/>
+                                        <Setter TargetName="Card" Property="BorderThickness" Value="2"/>
+                                        <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <StackPanel>
+                        <!-- Mini window preview -->
+                        <Border Height="60" CornerRadius="9,9,0,0" Background="{Binding BackgroundBrush}" ClipToBounds="True">
+                            <Grid>
+                                <Border Height="16" VerticalAlignment="Top" Background="{Binding PrimaryBrush}" CornerRadius="9,9,0,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                        <Ellipse Width="5" Height="5" Fill="White" Opacity="0.85" Margin="0,0,3,0"/>
+                                        <Border Width="34" Height="4" CornerRadius="2" Background="White" Opacity="0.6"/>
+                                    </StackPanel>
+                                </Border>
+                                <Grid Margin="8,22,8,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" CornerRadius="4" Background="{Binding SurfaceBrush}" BorderBrush="{Binding PreviewLineBrush}" BorderThickness="1">
+                                        <StackPanel Margin="6,6,6,0">
+                                            <Border Height="4" CornerRadius="2" Background="{Binding AccentBrush}" Width="34" HorizontalAlignment="Left"/>
+                                            <Border Height="3" CornerRadius="1.5" Background="{Binding PreviewLineBrush}" Margin="0,5,8,0"/>
+                                            <Border Height="3" CornerRadius="1.5" Background="{Binding PreviewLineBrush}" Margin="0,3,16,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" CornerRadius="4" Background="{Binding SurfaceBrush}" BorderBrush="{Binding PreviewLineBrush}" BorderThickness="1">
+                                        <Grid Margin="6">
+                                            <Ellipse Width="14" Height="14" Fill="{Binding AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <Border Height="10" Width="26" CornerRadius="3" Background="{Binding PrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <StackPanel Margin="10,7,10,9" ToolTip="{Binding Description}">
+                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="12"
+                                       Foreground="{DynamicResource StudioInk}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding ModeLabel}" FontSize="10.5" Margin="0,1,0,0"
+                                       Foreground="{DynamicResource StudioInkSoft}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= Dialogs ================= -->
+
+    <Style x:Key="StudioDialogWindow" TargetType="Window">
+        <Setter Property="Background" Value="{DynamicResource StudioDialogBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource StudioInk}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource MaterialDesignFont}"/>
+        <Setter Property="TextElement.FontSize" Value="13"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+
+    <Style x:Key="StudioDialogHeader" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource StudioHeaderGradient}"/>
+        <Setter Property="Padding" Value="22,16"/>
+        <Setter Property="TextElement.Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="StudioDialogHeaderIcon" TargetType="Border">
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="42"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Background" Value="#26FFFFFF"/>
+        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Margin" Value="0,0,14,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="StudioDialogTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="StudioDialogSubtitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Foreground" Value="#D8FFFFFF"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,2,0,0"/>
+    </Style>
+
+    <Style x:Key="StudioDialogFooter" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource StudioStatusFooterBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="Padding" Value="20,12"/>
+    </Style>
+
+    <Style x:Key="StudioFormSection" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PolishCardSurface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PolishCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="16,14"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="StudioFormSectionTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+
+    <Style x:Key="StudioDialogPrimaryButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+        <Setter Property="MinWidth" Value="96"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+        <Setter Property="Background" Value="{DynamicResource StudioPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioPrimary}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="StudioDialogSecondaryButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+        <Setter Property="MinWidth" Value="90"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StudioBorder}"/>
+    </Style>
+
+</ResourceDictionary>
