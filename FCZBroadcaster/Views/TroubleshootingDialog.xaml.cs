@@ -119,7 +119,8 @@ namespace FCZBroadcaster.Views
                     Question = "❓ Deck: pause then play",
                     Answer = "Pause keeps your place: the deck shows PAUSED, and Play continues from the same second.\n" +
                              "Stop (■) goes back to the start of the song.\n" +
-                             "Next (⏭) loads and plays the next song from the queue.",
+                             "Next (⏭) loads and plays the next song from the queue.\n" +
+                             "Repeat (🔁) plays the same song again without a gap, and the timer restarts from 0:00.",
                     IconKind = PackIconKind.PauseCircleOutline
                 },
                 new TroubleshootingItem
@@ -152,7 +153,8 @@ namespace FCZBroadcaster.Views
                 {
                     Question = "❓ Show a custom 'now playing' title (e.g. 'Live: Evening Show')",
                     Answer = "Live stats → type your title at the top → 'Send title'.\n" +
-                             "Listeners see it in their players. The next deck song that starts replaces it.",
+                             "Listeners see it in their players. Normally the next deck song replaces it.\n" +
+                             "To keep it (e.g. your DJ name for the whole show): tick 'Lock title' under the box. Untick it to show song titles again.",
                     IconKind = PackIconKind.TextBoxEditOutline
                 },
                 new TroubleshootingItem
@@ -280,6 +282,10 @@ namespace FCZBroadcaster.Views
                 {
                     Question = "ℹ️ Version " + AppConstants.Version + " - What's New?",
                     Answer = "v" + AppConstants.Version + " Highlights:\n" +
+                             "✅ Lock title: keep your DJ name (or any custom title) on listeners' players\n" +
+                             "✅ Repeat plays the song again with no gap\n" +
+                             "✅ Deck timers follow what you actually hear, right to the end of the song\n" +
+                             "✅ Fixed decks sometimes freezing or the timer stopping when songs change (Normal and Caller mode)\n" +
                              "✅ Easy Studio screen: Go live, mic, Normal/Caller mode, decks and queue in one place\n" +
                              "✅ Caller controls inside the Microphone card in Caller mode\n" +
                              "✅ Your on-air profile (RJ / DJ name and picture) in the header\n" +

@@ -7,7 +7,7 @@ namespace FCZBroadcaster.Models.Configuration
     public class AppSettings
     {
         public Guid Id { get; set; }
-        public string Version { get; set; } = "3.1.1";
+        public string Version { get; set; } = "3.1.2";
 
         /// <summary>Bumped when default preferences change; used for one-time migrations.</summary>
         public int PreferencesVersion { get; set; } = 6;
@@ -113,11 +113,15 @@ namespace FCZBroadcaster.Models.Configuration
         public string CustomChatroomUrl { get; set; } = "https://www.mixchatroom.com";
         public string CustomChatroomTabName { get; set; } = "MixChatRoom";
 
-        // On-air presenter identity shown in the header (v3.1.1)
+        // On-air presenter identity shown in the header (v3.1.2)
         public string PresenterRole { get; set; } = "RJ";
         public string PresenterName { get; set; } = string.Empty;
         public string PresenterPhotoPath { get; set; } = string.Empty;
         public bool NavCollapsed { get; set; } = true;
+
+        // Custom "now playing" title (Live stats). When locked, deck songs never replace it.
+        public string CustomNowPlayingText { get; set; } = string.Empty;
+        public bool NowPlayingLocked { get; set; }
 
         // Update notifications (Store / hosted manifest)
         public bool CheckForUpdatesOnStartup { get; set; } = true;

@@ -42,14 +42,13 @@ namespace FCZBroadcaster.ViewModels
 
         public void UpdatePositionFromTimer(TimeSpan position)
         {
-            // Update position without triggering seek
-            _isSeeking = true; // Prevent seek loop
+            // Updates the display only (never seeks). It must NOT touch _isSeeking: doing so from the
+            // timer thread used to cancel the seek guard and let two seeks run at once (deck freeze).
             _currentPosition = position;
             OnPropertyChanged(nameof(CurrentPosition));
             OnPropertyChanged(nameof(FormattedCurrentPosition));
             OnPropertyChanged(nameof(FormattedRemainingTime));
             OnPropertyChanged(nameof(CurrentPositionSeconds));
-            _isSeeking = false; // Reset flag
         }
 
         private bool _isSeeking;
@@ -121,6 +120,9 @@ namespace FCZBroadcaster.ViewModels
 
         partial void OnIsLocalMutedChanged(bool value) => _deckPlayer.LocalMuted = value;
 
+        // Repeat is done gaplessly inside the player (no stop → restart gap)
+        partial void OnIsRepeatEnabledChanged(bool value) => _deckPlayer.LoopEnabled = value;
+
         public string DeckName => _deckName;
         public string FormattedCurrentPosition => CurrentPosition.ToString(@"mm\:ss");
         public string FormattedRemainingTime
@@ -142,6 +144,7 @@ namespace FCZBroadcaster.ViewModels
             _deckPlayer.CurrentTrackChanged += HandlePlayerCurrentTrackChanged;
             _deckPlayer.PlaybackPositionChanged += OnPlaybackPositionChanged;
             _deckPlayer.PlaybackStateChanged += OnPlaybackStateChanged;
+            _deckPlayer.TrackLooped += OnTrackLooped;
 
             // Sync UI slider to player (OnVolumeChanged only runs when slider moves)
             _deckPlayer.SetVolume(Math.Clamp(Volume, 0.0f, 1.0f));
@@ -263,9 +266,24 @@ namespace FCZBroadcaster.ViewModels
 
         private void OnPlaybackPositionChanged(object? sender, TimeSpan position)
         {
-            if (_isSeeking)
+            // Raised from the player's timer thread: update the screen on the UI thread.
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher != null && !dispatcher.CheckAccess())
+            {
+                dispatcher.BeginInvoke(new Action(() => { if (!_isSeeking) UpdatePositionFromTimer(position); }),
+                    System.Windows.Threading.DispatcherPriority.Background);
                 return;
-            UpdatePositionFromTimer(position);
+            }
+            if (!_isSeeking)
+                UpdatePositionFromTimer(position);
+        }
+
+        private void OnTrackLooped(object? sender, EventArgs e)
+        {
+            // Each repeat counts as a play in the history
+            if (CurrentTrack != null)
+                _historyService.AddToHistory(CurrentTrack, _deckName);
+            UpdatePositionFromTimer(TimeSpan.Zero);
         }
 
         partial void OnCurrentTrackChanged(MediaFile? value)

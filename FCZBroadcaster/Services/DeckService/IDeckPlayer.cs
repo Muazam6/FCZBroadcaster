@@ -27,6 +27,10 @@ namespace FCZBroadcaster.Services.DeckService
         void SetDuckMultiplier(float multiplier);
         /// <summary>Silence this deck on the local speakers only; the stream is unaffected.</summary>
         bool LocalMuted { get; set; }
+        /// <summary>Repeat: the player loops the current file gaplessly instead of stopping at the end.</summary>
+        bool LoopEnabled { get; set; }
+        /// <summary>Raised (UI thread) each time a repeating track starts over.</summary>
+        event EventHandler? TrackLooped;
         void EnableStreamingMode(bool enable);
         Task RestartCurrentTrackAsync();
 

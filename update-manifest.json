@@ -1,7 +1,7 @@
 {
-  "version": "3.1.1",
-  "title": "FCZ Broadcaster 3.1.1 available",
-  "notes": "New easy Studio screen, light theme, RJ/DJ profile, full-height chatroom, deck pause/resume and Caller-to-Normal fixes, headphones mute per deck, auto-play from queue.",
+  "version": "3.1.2",
+  "title": "FCZ Broadcaster 3.1.2 available",
+  "notes": "Lock title (keep your DJ name on listeners' players), gapless repeat, accurate deck timers, and fixes for decks freezing when songs change.",
   "storeUrl": "ms-windows-store://search/?query=FCZ%20Broadcaster",
   "webUrl": "https://friendchatzone.com"
 }

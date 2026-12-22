@@ -1,11 +1,11 @@
 # FCZ Broadcaster - Optimized build & installer script
-# Version 3.1.1
+# Version 3.1.2
 
 $ErrorActionPreference = "Stop"
 $publishDir = Join-Path $PSScriptRoot "publish_installer"
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "FCZ Broadcaster v3.1.1 - Optimized Build" -ForegroundColor Cyan
+Write-Host "FCZ Broadcaster v3.1.2 - Optimized Build" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -66,7 +66,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "[6/6] Done." -ForegroundColor Yellow
-$installerPath = Join-Path $PSScriptRoot "installer_output\FCZBroadcaster_v3.1.1_Setup.exe"
+$installerPath = Join-Path $PSScriptRoot "installer_output\FCZBroadcaster_v3.1.2_Setup.exe"
 if (Test-Path $installerPath) {
     $installer = Get-Item $installerPath
     $sizeMb = [math]::Round($installer.Length / 1MB, 2)

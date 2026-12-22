@@ -99,6 +99,64 @@ namespace FCZBroadcaster.ViewModels
         [ObservableProperty] private string _nowPlayingTimeText = string.Empty;
         [ObservableProperty] private string _customNowPlayingText = string.Empty;
 
+        /// <summary>
+        /// Lock title: keep the custom "now playing" text (e.g. the DJ's name) on listeners' players.
+        /// While on, songs starting on the decks do not replace it.
+        /// </summary>
+        [ObservableProperty] private bool _isNowPlayingLocked;
+        private bool _loadingNowPlayingLock;
+
+        partial void OnIsNowPlayingLockedChanged(bool value)
+        {
+            if (_loadingNowPlayingLock) return;
+            var s = _configurationService.Settings;
+            s.NowPlayingLocked = value;
+            s.CustomNowPlayingText = (CustomNowPlayingText ?? string.Empty).Trim();
+            _configurationService.RequestSave();
+
+            if (value)
+            {
+                var text = (CustomNowPlayingText ?? string.Empty).Trim();
+                if (text.Length > 0)
+                {
+                    if (text.Length > 255) text = text.Substring(0, 255);
+                    _ = _metadataService.UpdateCustomMetadataAsync(text);
+                    _notifications.Notify(AppLogLevel.Success, "Title locked",
+                        $"Listeners keep seeing \"{text}\". Songs on the decks won't replace it.", "Metadata");
+                }
+                else
+                {
+                    _notifications.Notify(AppLogLevel.Info, "Title locked",
+                        "The current title stays. Type a title and press Send title to change it.", "Metadata", log: false);
+                }
+            }
+            else
+            {
+                // Unlocked: show the song that is playing right now
+                _lastNowPlaying = string.Empty;
+                var playing = _dualDeckService.Deck1.IsPlaying ? _dualDeckService.Deck1.CurrentTrack
+                            : _dualDeckService.Deck2.IsPlaying ? _dualDeckService.Deck2.CurrentTrack : null;
+                if (playing != null) PushNowPlaying(playing);
+                _notifications.Notify(AppLogLevel.Info, "Title unlocked", "Song titles from the decks are shown again.", "Metadata", log: false);
+            }
+        }
+
+        private void LoadNowPlayingLock(FCZBroadcaster.Models.Configuration.AppSettings s)
+        {
+            _loadingNowPlayingLock = true;
+            try
+            {
+                CustomNowPlayingText = s.CustomNowPlayingText ?? string.Empty;
+                IsNowPlayingLocked = s.NowPlayingLocked;
+            }
+            finally { _loadingNowPlayingLock = false; }
+
+            // Locked title from last time is sent as soon as you go live
+            var text = (CustomNowPlayingText ?? string.Empty).Trim();
+            if (IsNowPlayingLocked && text.Length > 0)
+                _ = _metadataService.UpdateCustomMetadataAsync(text.Length > 255 ? text.Substring(0, 255) : text);
+        }
+
         [ObservableProperty] private bool _isPushToTalkActive;
 
         /// <summary>Left navigation page (0 Dashboard … 8 About).</summary>
@@ -171,6 +229,7 @@ namespace FCZBroadcaster.ViewModels
             _audioTools.MicTestLevel += OnMicTestLevel;
 
             _notifications.TrayNotificationsEnabled = s.ShowTrayNotifications;
+            LoadNowPlayingLock(s);
 
             try
             {
@@ -549,8 +608,11 @@ namespace FCZBroadcaster.ViewModels
             }
             if (text.Length > 255) text = text.Substring(0, 255);
             await _metadataService.UpdateCustomMetadataAsync(text);
+            _configurationService.Settings.CustomNowPlayingText = text;
+            _configurationService.RequestSave();
+            string until = IsNowPlayingLocked ? " It stays until you unlock it." : " The next deck song replaces it (tick Lock title to keep it).";
             _notifications.Notify(AppLogLevel.Success, "Now playing updated",
-                IsStreaming ? $"Listeners now see \"{text}\"." : $"\"{text}\" will be sent when you go live.", "Metadata");
+                (IsStreaming ? $"Listeners now see \"{text}\"." : $"\"{text}\" will be sent when you go live.") + until, "Metadata");
         }
 
         [RelayCommand]

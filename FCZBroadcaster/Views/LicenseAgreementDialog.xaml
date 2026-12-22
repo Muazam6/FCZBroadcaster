@@ -54,7 +54,7 @@
                           FontWeight="SemiBold" 
                           Margin="0,0,0,5"
                           HorizontalAlignment="Center"/>
-                <TextBlock x:Name="LicenseVersionText" Text="Version 3.1.1 Studio Edition" 
+                <TextBlock x:Name="LicenseVersionText" Text="Version 3.1.2 Studio Edition" 
                           FontSize="13" 
                           Opacity="0.8"
                           Margin="0,0,0,20"

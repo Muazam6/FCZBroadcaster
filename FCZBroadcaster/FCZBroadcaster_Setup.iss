@@ -1,9 +1,9 @@
 ; FCZ Broadcaster - Inno Setup Script
-; Version 3.1.1 (Studio Edition)
+; Version 3.1.2 (Studio Edition)
 ; Copyright © 2024-2026 FCZ Chatroom. All rights reserved.
 
 #define MyAppName "FCZ Broadcaster"
-#define MyAppVersion "3.1.1"
+#define MyAppVersion "3.1.2"
 #define MyAppPublisher "FCZ Chatroom - Owned & Managed by Noorie"
 #define MyAppURL "https://www.friendchatzone.com"
 #define MyAppExeName "FCZBroadcaster.exe"
@@ -24,7 +24,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputDir=.\installer_output
-OutputBaseFilename=FCZBroadcaster_v3.1.1_Setup
+OutputBaseFilename=FCZBroadcaster_v3.1.2_Setup
 SetupIconFile=Resources\Icons\app.ico
 Compression=lzma2/ultra64
 SolidCompression=yes

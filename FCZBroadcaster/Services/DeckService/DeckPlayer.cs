@@ -49,6 +49,23 @@ namespace FCZBroadcaster.Services.DeckService
         private volatile bool _outputGateOpen;
         // Paused (not stopped): Play resumes from the same position instead of restarting the song.
         private volatile bool _isPaused;
+        // Playback "generation": bumped on every load / play / restart / seek / stop. End-of-track work
+        // started for an older generation (audio or decoder thread) is ignored, so a late finish signal
+        // can never stop a song that has just been (re)started — the cause of decks freezing on song change.
+        private int _gen;
+        // Repeat: the decoder loops the file itself (gapless) instead of stopping and restarting.
+        private volatile bool _loopEnabled;
+
+        public bool LoopEnabled
+        {
+            get => _loopEnabled;
+            set => _loopEnabled = value;
+        }
+
+        /// <summary>Raised (on the UI thread) each time a repeating track starts over.</summary>
+        public event EventHandler? TrackLooped;
+
+        private int NewGeneration() => Interlocked.Increment(ref _gen);
 
         // Buffer sizes for professional broadcast quality
         private const int RING_BUFFER_SIZE = 176400;  // 2 seconds @ 44.1kHz stereo
@@ -63,7 +80,31 @@ namespace FCZBroadcaster.Services.DeckService
         public bool IsPlaying => _streamingMode
             ? _isActuallyPlaying
             : (_waveOut?.PlaybackState == NAudio.Wave.PlaybackState.Playing);
-        public TimeSpan CurrentPosition => _audioFileReader?.CurrentTime ?? TimeSpan.Zero;
+        /// <summary>
+        /// Position the listener actually hears: the decoder runs up to ~2 s ahead, so subtract what is still
+        /// buffered. (Using the decoder position made the timer run ahead and then freeze at the end of a song.)
+        /// </summary>
+        public TimeSpan CurrentPosition
+        {
+            get
+            {
+                var reader = _audioFileReader;
+                var fmt = _sourceFormat;
+                if (reader == null) return TimeSpan.Zero;
+                TimeSpan decoded, total;
+                try { decoded = reader.CurrentTime; total = reader.TotalTime; }
+                catch { return _lastReportedPosition > TimeSpan.Zero ? _lastReportedPosition : TimeSpan.Zero; }
+                if (fmt == null || fmt.SampleRate <= 0 || fmt.Channels <= 0) return decoded;
+
+                var buffer = _streamingMode ? _broadcastRingBuffer : _localRingBuffer;
+                double bufferedSec = buffer.AvailableRead / (double)(fmt.SampleRate * fmt.Channels);
+                var played = decoded - TimeSpan.FromSeconds(bufferedSec);
+                if (played < TimeSpan.Zero)
+                    played = _loopEnabled && total > TimeSpan.Zero ? played + total : TimeSpan.Zero; // just looped
+                if (total > TimeSpan.Zero && played > total) played = total;
+                return played;
+            }
+        }
         public float Volume => _volume;
         public bool LastStopWasTrackEnd => _lastStopWasTrackEnd;
         public void ClearLastStopWasTrackEnd() => _lastStopWasTrackEnd = false;
@@ -76,7 +117,7 @@ namespace FCZBroadcaster.Services.DeckService
                 return;
 
             var pos = CurrentPosition;
-            if (Math.Abs((pos - _lastReportedPosition).TotalSeconds) < 0.4)
+            if (pos >= _lastReportedPosition && (pos - _lastReportedPosition).TotalSeconds < 0.2)
                 return;
 
             _lastReportedPosition = pos;
@@ -86,7 +127,7 @@ namespace FCZBroadcaster.Services.DeckService
         public DeckPlayer(IConfigurationService configurationService)
         {
             _configurationService = configurationService;
-            _positionTimer = new System.Timers.Timer(1000);
+            _positionTimer = new System.Timers.Timer(250);
             _positionTimer.Elapsed += OnPositionTimerElapsed;
             _positionTimer.AutoReset = true;
             
@@ -128,11 +169,13 @@ namespace FCZBroadcaster.Services.DeckService
             if (mediaFile == null || string.IsNullOrEmpty(mediaFile.FilePath) || !File.Exists(mediaFile.FilePath))
                 return;
 
+            NewGeneration();
             CloseOutputGate();
             StopDecoderThread();
 
             _currentTrack = mediaFile;
             _isPaused = false;
+            _lastStopWasTrackEnd = false; // a load is never a natural track end
             _trackFinishedTriggered = false;
             Interlocked.Exchange(ref _trackEndFinalized, 0);
 
@@ -158,6 +201,7 @@ namespace FCZBroadcaster.Services.DeckService
                 _localRingBuffer.Clear();
                 _broadcastRingBuffer.Clear();
                 _broadcastResampler = null;
+                _lastReportedPosition = TimeSpan.Zero;
 
                 // Load new track
                 _audioFileReader = new AudioFileReader(_currentTrack.FilePath);
@@ -182,6 +226,7 @@ namespace FCZBroadcaster.Services.DeckService
 
         public async Task PlayTrackAsync(MediaFile mediaFile)
         {
+            NewGeneration();
             CloseOutputGate();
 
             // If same track is already loaded, just play it
@@ -216,6 +261,7 @@ namespace FCZBroadcaster.Services.DeckService
                 }
                 else
                 {
+                    StopDecoderThread();
                     if (_waveOut != null)
                     {
                         try
@@ -233,6 +279,7 @@ namespace FCZBroadcaster.Services.DeckService
                         if (_audioFileReader != null)
                             _audioFileReader.CurrentTime = TimeSpan.Zero;
                     }
+                    _lastReportedPosition = TimeSpan.Zero;
 
                     _localRingBuffer.Clear();
                     _broadcastRingBuffer.Clear();
@@ -283,27 +330,30 @@ namespace FCZBroadcaster.Services.DeckService
         /// drain remaining samples, then FinalizeTrackEnd stops output cleanly.
         /// Clearing while WaveOut is still reading causes stuck/repeating end audio.
         /// </summary>
-        private void SignalTrackEndedFromDecoder()
+        private void SignalTrackEndedFromDecoder(int gen)
         {
-            if (_trackFinishedTriggered)
+            if (gen != Volatile.Read(ref _gen) || _trackFinishedTriggered)
                 return;
 
             _trackFinishedTriggered = true;
             _lastStopWasTrackEnd = true;
-            _positionTimer.Stop();
+            // The position timer keeps running while the last ~2 s still play; FinalizeTrackEnd stops it.
 
             // Streaming has no WaveOut — if the broadcast buffer is already empty, finish now.
             if (_streamingMode && _broadcastRingBuffer.AvailableRead == 0)
             {
-                FinalizeTrackEnd(notifyStopped: true);
+                FinalizeTrackEnd(notifyStopped: true, gen);
             }
         }
 
         /// <summary>
         /// Safe end-of-track teardown: stop WaveOut first, then clear buffers.
         /// </summary>
-        private void FinalizeTrackEnd(bool notifyStopped)
+        private void FinalizeTrackEnd(bool notifyStopped, int gen)
         {
+            // Ignore a late finish from a previous song / previous run of this song.
+            if (gen != Volatile.Read(ref _gen))
+                return;
             if (Interlocked.Exchange(ref _trackEndFinalized, 1) == 1)
                 return;
 
@@ -338,23 +388,25 @@ namespace FCZBroadcaster.Services.DeckService
             _broadcastRingBuffer.Clear();
             _broadcastResampler = null;
 
+            _lastReportedPosition = TimeSpan.Zero;
             if (notifyStopped)
-                NotifyPlaybackStoppedOnUiThread();
+                NotifyPlaybackStoppedOnUiThread(gen);
         }
 
-        private void NotifyPlaybackStoppedOnUiThread()
+        private void NotifyPlaybackStoppedOnUiThread(int gen)
         {
-            var dispatcher = System.Windows.Application.Current?.Dispatcher;
-            if (dispatcher == null)
+            void Raise()
             {
-                PlaybackStateChanged?.Invoke(this, DeckPlaybackState.Stopped);
-                return;
+                // A new song may have started while this was queued — don't report it as stopped.
+                if (gen == Volatile.Read(ref _gen))
+                    PlaybackStateChanged?.Invoke(this, DeckPlaybackState.Stopped);
             }
 
-            if (dispatcher.CheckAccess())
-                PlaybackStateChanged?.Invoke(this, DeckPlaybackState.Stopped);
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.CheckAccess())
+                Raise();
             else
-                dispatcher.BeginInvoke(() => PlaybackStateChanged?.Invoke(this, DeckPlaybackState.Stopped));
+                dispatcher.BeginInvoke(new Action(Raise));
         }
 
         private bool IsNearEndOfTrack()
@@ -372,6 +424,7 @@ namespace FCZBroadcaster.Services.DeckService
             if (_currentTrack == null || _audioFileReader == null || _sourceFormat == null)
                 return;
 
+            NewGeneration();
             _isPaused = false;
             CloseOutputGate();
             _lastStopWasTrackEnd = false;
@@ -394,6 +447,7 @@ namespace FCZBroadcaster.Services.DeckService
             {
                 _audioFileReader.CurrentTime = TimeSpan.Zero;
             }
+            _lastReportedPosition = TimeSpan.Zero;
 
             _localRingBuffer.Clear();
             _broadcastRingBuffer.Clear();
@@ -421,11 +475,14 @@ namespace FCZBroadcaster.Services.DeckService
         {
             if (e.Exception != null || _currentTrack == null)
                 return;
+            // A WaveOut from an earlier song finishing late must not stop the current one.
+            if (sender != null && !ReferenceEquals(sender, _waveOut))
+                return;
 
             // Natural end: decoder already flagged finish, or position is near EOF.
             if (_trackFinishedTriggered || IsNearEndOfTrack())
             {
-                FinalizeTrackEnd(notifyStopped: true);
+                FinalizeTrackEnd(notifyStopped: true, Volatile.Read(ref _gen));
             }
             else
             {
@@ -461,6 +518,7 @@ namespace FCZBroadcaster.Services.DeckService
 
         public Task StopAsync()
         {
+            NewGeneration();
             _isPaused = false;
             StopDecoderThread();
             CloseOutputGate();
@@ -493,6 +551,7 @@ namespace FCZBroadcaster.Services.DeckService
                     if (position < TimeSpan.Zero) position = TimeSpan.Zero;
                     if (position > maxDuration) position = maxDuration;
 
+            NewGeneration();
             // Remember playback state
             bool wasPlaying = _isActuallyPlaying;
             var playbackMode = _waveOut?.PlaybackState;
@@ -551,8 +610,13 @@ namespace FCZBroadcaster.Services.DeckService
                 }
             }
 
+            // Seeking back from the very end: the timer was stopped by the end-of-track handling.
+            if (wasPlaying && !_isPaused)
+                _positionTimer.Start();
+
             // Notify UI of position change
-                    PlaybackPositionChanged?.Invoke(this, position);
+            _lastReportedPosition = position;
+            PlaybackPositionChanged?.Invoke(this, position);
         }
 
         public void SetVolume(float volume)
@@ -645,30 +709,19 @@ namespace FCZBroadcaster.Services.DeckService
         {
             // NO LOCK - lock-free ring buffer!
             if (_audioFileReader == null || _sourceFormat == null) return 0;
+            int gen = Volatile.Read(ref _gen);
 
             bool isActive = _outputGateOpen &&
                 (_streamingMode ? _isActuallyPlaying : (_waveOut?.PlaybackState == NAudio.Wave.PlaybackState.Playing));
 
-            // Streaming: detect EOF, then drain remaining buffered audio before finishing.
+            // Streaming: the decoder flags EOF (_trackFinishedTriggered); drain what is buffered, then finish.
+            // (Reading the file position from this audio thread raced with song changes and could
+            // mark a freshly started song as "finished" — timer stopped and the deck froze.)
             if (_streamingMode)
             {
-                if (!_trackFinishedTriggered)
-                {
-                    try
-                    {
-                        if (_audioFileReader.CurrentTime >= _audioFileReader.TotalTime - TimeSpan.FromMilliseconds(100))
-                        {
-                            _trackFinishedTriggered = true;
-                            _lastStopWasTrackEnd = true;
-                            _positionTimer.Stop();
-                        }
-                    }
-                    catch { }
-                }
-
                 if (_trackFinishedTriggered && _broadcastRingBuffer.AvailableRead == 0)
                 {
-                    FinalizeTrackEnd(notifyStopped: true);
+                    FinalizeTrackEnd(notifyStopped: true, gen);
                     return 0;
                 }
 
@@ -696,7 +749,7 @@ namespace FCZBroadcaster.Services.DeckService
             // True EOF from provider — finish after drain.
             if (_streamingMode && _trackFinishedTriggered && samplesRead == 0)
             {
-                FinalizeTrackEnd(notifyStopped: true);
+                FinalizeTrackEnd(notifyStopped: true, gen);
                 return 0;
             }
 
@@ -714,10 +767,10 @@ namespace FCZBroadcaster.Services.DeckService
 
         // DECODER THREAD - Runs in background, fills ring buffers
         // This is the key to eliminating stuttering: file I/O happens here, NOT in audio callback
-        private void DecoderThreadProc()
+        private void DecoderThreadProc(CancellationTokenSource? cts, int gen)
         {
-            var cts = _decoderCts;
             if (cts == null) return;
+            bool readSinceLoop = false;
 
                     try
                     {
@@ -739,17 +792,29 @@ namespace FCZBroadcaster.Services.DeckService
                             read = _audioFileReader.Read(decodeBuffer, 0, DECODER_CHUNK_SIZE);
                         }
 
-            if (read > 0)
-            {
+                        if (read > 0)
+                        {
+                            readSinceLoop = true;
                             targetBuffer.Write(decodeBuffer, 0, read);
 
                             if (!_streamingMode)
                                 otherBuffer.Write(decodeBuffer, 0, read);
-            }
+                        }
+                        else if (_loopEnabled && readSinceLoop && !cts.Token.IsCancellationRequested)
+                        {
+                            // Repeat: rewind and keep decoding — gapless, no stop / restart / new WaveOut.
+                            lock (_fileLock)
+                            {
+                                if (_audioFileReader == null) break;
+                                _audioFileReader.Position = 0;
+                            }
+                            readSinceLoop = false; // guard: an unreadable file must not spin forever
+                            RaiseTrackLooped(gen);
+                        }
                         else
                         {
                             // File EOF — drain buffered audio; do not Clear() here.
-                            SignalTrackEndedFromDecoder();
+                            SignalTrackEndedFromDecoder(gen);
                             break;
                         }
                     }
@@ -765,12 +830,26 @@ namespace FCZBroadcaster.Services.DeckService
             }
         }
 
+        private void RaiseTrackLooped(int gen)
+        {
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            void Raise()
+            {
+                if (gen == Volatile.Read(ref _gen))
+                    TrackLooped?.Invoke(this, EventArgs.Empty);
+            }
+            if (dispatcher == null) Raise();
+            else dispatcher.BeginInvoke(new Action(Raise));
+        }
+
         private void StartDecoderThread()
         {
             StopDecoderThread();
             
-            _decoderCts = new CancellationTokenSource();
-            _decoderThread = new Thread(DecoderThreadProc)
+            var cts = new CancellationTokenSource();
+            int gen = Volatile.Read(ref _gen); // this decoder belongs to the current song / run
+            _decoderCts = cts;
+            _decoderThread = new Thread(() => DecoderThreadProc(cts, gen))
             {
                 Name = "DeckPlayer Decoder",
                 IsBackground = true,

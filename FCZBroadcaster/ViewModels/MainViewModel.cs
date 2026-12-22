@@ -60,6 +60,9 @@ namespace FCZBroadcaster.ViewModels
         private System.Threading.Timer? _audioEffectsSaveTimer;
         private readonly object _audioEffectsSaveLock = new();
         private bool _isAutoDjRunning = false;
+        // Deck-end handling runs one at a time. A second deck that ends meanwhile now WAITS its turn
+        // (it used to be skipped, which left that deck stopped — "decks freeze when songs change").
+        private readonly System.Threading.SemaphoreSlim _autoDjGate = new(1, 1);
         private bool _disposed = false;
         private PropertyChangedEventHandler? _deck1PropertyChangedHandler;
         private PropertyChangedEventHandler? _deck2PropertyChangedHandler;
@@ -1743,6 +1746,7 @@ namespace FCZBroadcaster.ViewModels
         private void PushNowPlaying(MediaFile? track)
         {
             if (track == null) return;
+            if (IsNowPlayingLocked) return; // DJ locked a custom title (e.g. their name) — keep it
             string title = BuildStreamTitle(track);
             if (string.IsNullOrWhiteSpace(title) || title == _lastNowPlaying) return;
             _lastNowPlaying = title;
@@ -1793,36 +1797,38 @@ namespace FCZBroadcaster.ViewModels
             if (finishedDeck.IsRepeatRestarting)
                 return;
 
-            bool trackEndedNaturally = player.LastStopWasTrackEnd;
-            if (!trackEndedNaturally)
-            {
-                var trackDuration = finishedDeck.CurrentTrack.Duration;
-                var currentPos = player.CurrentPosition;
-                trackEndedNaturally = currentPos >= trackDuration - TimeSpan.FromMilliseconds(1000) || currentPos >= trackDuration;
-            }
-
-            player.ClearLastStopWasTrackEnd();
-
-            if (!trackEndedNaturally)
-            {
-                System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] {finishedDeck.DeckName} manual stop — skip repeat/auto-DJ");
-                return;
-            }
-
-            lock (_autoDjLock)
-            {
-                if (_isAutoDjRunning)
-                {
-                    System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Auto-DJ already running, skipping {finishedDeck.DeckName} finish event");
-                    return;
-                }
-                _isAutoDjRunning = true;
-            }
-
+            await _autoDjGate.WaitAsync();
+            lock (_autoDjLock) { _isAutoDjRunning = true; }
             try
             {
+                // Re-check after waiting: the other deck's handler may already have restarted this deck.
+                if (player.IsPlaying || finishedDeck.CurrentTrack == null)
+                {
+                    player.ClearLastStopWasTrackEnd();
+                    return;
+                }
+
+                bool trackEndedNaturally = player.LastStopWasTrackEnd;
+                if (!trackEndedNaturally)
+                {
+                    var trackDuration = finishedDeck.CurrentTrack.Duration;
+                    var currentPos = player.CurrentPosition;
+                    trackEndedNaturally = trackDuration > TimeSpan.Zero &&
+                                          (currentPos >= trackDuration - TimeSpan.FromMilliseconds(1000) || currentPos >= trackDuration);
+                }
+
+                player.ClearLastStopWasTrackEnd();
+
+                if (!trackEndedNaturally)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] {finishedDeck.DeckName} manual stop — skip repeat/auto-DJ");
+                    return;
+                }
+
                 if (finishedDeck.IsRepeatEnabled && finishedDeck.CurrentTrack != null)
                 {
+                    // Normally repeat loops gaplessly inside the player; this covers Repeat switched on
+                    // during the last seconds of a song.
                     System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] {finishedDeck.DeckName} repeat ON — replaying '{finishedDeck.CurrentTrack.Title}'");
                     await finishedDeck.ReplayCurrentTrackAsync();
                 }
@@ -1834,11 +1840,12 @@ namespace FCZBroadcaster.ViewModels
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] HandleDeckTrackFinished error: {ex.Message}");
+                AppLog.Error("Decks", $"{finishedDeck.DeckName}: next-song handling failed", ex);
             }
             finally
             {
                 lock (_autoDjLock) { _isAutoDjRunning = false; }
+                _autoDjGate.Release();
             }
         }
 

@@ -316,7 +316,7 @@
                                 <TextBlock Text="Video tutorial" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{DynamicResource NavLabelVisibility}"/>
                             </StackPanel>
                         </Button>
-                        <TextBlock x:Name="NavVersionText" Text="v3.1.1" FontSize="11" Foreground="{DynamicResource StudioInkMute}" Margin="24,8,0,0"
+                        <TextBlock x:Name="NavVersionText" Text="v3.1.2" FontSize="11" Foreground="{DynamicResource StudioInkMute}" Margin="24,8,0,0"
                                    Visibility="{DynamicResource NavLabelVisibility}"/>
                     </StackPanel>
 
@@ -384,13 +384,35 @@
 
                         <!-- Custom now playing (moved here from Studio) -->
                         <Border Style="{StaticResource Card}" Padding="14,10" Margin="0,0,0,14">
-                            <DockPanel>
-                                <materialDesign:PackIcon Kind="TextBoxEditOutline" Style="{StaticResource CardIcon}"/>
-                                <Button DockPanel.Dock="Right" Style="{StaticResource BtnSecondary}" Content="Send title" Margin="10,0,0,0" Command="{Binding SendCustomNowPlayingCommand}"
-                                        ToolTip="Shows this text as 'now playing' in listeners' players (talk segments, show names). Deck songs replace it when they start."/>
-                                <TextBox Style="{StaticResource StudioTextBox}" Text="{Binding CustomNowPlayingText, UpdateSourceTrigger=PropertyChanged}" MaxLength="255"
-                                         materialDesign:HintAssist.Hint="Custom 'now playing' title, e.g. 'Live: Evening Show with RJ'"/>
-                            </DockPanel>
+                            <StackPanel>
+                                <DockPanel>
+                                    <materialDesign:PackIcon Kind="TextBoxEditOutline" Style="{StaticResource CardIcon}"/>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource BtnSecondary}" Content="Send title" Margin="10,0,0,0" Command="{Binding SendCustomNowPlayingCommand}"
+                                            ToolTip="Shows this text as 'now playing' in listeners' players (DJ name, show name, talk segment)."/>
+                                    <TextBox Style="{StaticResource StudioTextBox}" Text="{Binding CustomNowPlayingText, UpdateSourceTrigger=PropertyChanged}" MaxLength="255"
+                                             materialDesign:HintAssist.Hint="Custom 'now playing' title, e.g. 'On air: DJ Arya'"/>
+                                </DockPanel>
+                                <DockPanel Margin="30,8,0,0">
+                                    <materialDesign:PackIcon DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center">
+                                        <materialDesign:PackIcon.Style>
+                                            <Style TargetType="materialDesign:PackIcon">
+                                                <Setter Property="Kind" Value="LockOpenVariantOutline"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource StudioInkMute}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsNowPlayingLocked}" Value="True">
+                                                        <Setter Property="Kind" Value="Lock"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource StudioAccent}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </materialDesign:PackIcon.Style>
+                                    </materialDesign:PackIcon>
+                                    <CheckBox Style="{StaticResource StudioCheckBox}" IsChecked="{Binding IsNowPlayingLocked}" VerticalAlignment="Center"
+                                              ToolTip="Keeps your custom title (for example your DJ name) on air. Untick to show song titles again. Remembered after restart.">
+                                        <TextBlock TextWrapping="Wrap" Text="Lock title — keep it on listeners' players (songs on the decks won't replace it)"/>
+                                    </CheckBox>
+                                </DockPanel>
+                            </StackPanel>
                         </Border>
 
                         <!-- Hero: status + now playing -->
@@ -2234,7 +2256,7 @@
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock FontFamily="{StaticResource StudioDisplayFont}" FontSize="30" FontWeight="SemiBold"><Run Text="FCZ"/><Run Text="Broadcaster" Foreground="{DynamicResource StudioAccent}"/></TextBlock>
-                                    <TextBlock x:Name="AboutVersionText" Text="Version 3.1.1" FontSize="14" Foreground="{DynamicResource StudioInkSoft}" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="AboutVersionText" Text="Version 3.1.2" FontSize="14" Foreground="{DynamicResource StudioInkSoft}" Margin="0,4,0,0"/>
                                     <TextBlock Text="Professional radio broadcasting studio by FriendChatZone" Style="{StaticResource BodySoft}" Margin="0,10,0,0"/>
                                     <TextBlock Style="{StaticResource BodySoft}" Margin="0,4,0,0"><Run Text="FCZ Chatroom — owned &amp; managed by "/><Run Text="Noorie" Foreground="{DynamicResource StudioWarm}" FontWeight="SemiBold"/><Run Text=" · FCZ Team — RJ Head Dhanak"/></TextBlock>
                                 </StackPanel>
